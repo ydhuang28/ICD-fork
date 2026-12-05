@@ -637,7 +637,7 @@ icd_cultural_setup = {
 		}
 	}
 	province_definition:alexandria_province = {
-		every_location_in_area = {
+		every_location_in_province_definition = {
 			limit = {
 				NOT = {
 					this = location:alexandria
@@ -673,7 +673,7 @@ icd_cultural_setup = {
 					this = location:mecca
 					this = location:jeddah
 				}
-				location_rank = location_rank:rural_settlement
+				location_rank ?= location_rank:rural_settlement
 			}
 			every_pop = {
 				limit = {
@@ -720,7 +720,7 @@ icd_cultural_setup = {
 					vegetation = sparse
 					vegetation = desert
 				}
-				location_rank = location_rank:rural_settlement
+				location_rank ?= location_rank:rural_settlement
 				has_river = no
 			}
 			every_pop = {

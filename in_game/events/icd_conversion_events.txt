@@ -40,7 +40,7 @@ icd_conversion_events.1000 = { # Voluntary Conversions##
 					integration_level = core
 					integration_level = integrated
 				}
-				
+				local_control >= 0.1
 			}
 			every_pop = {
 				limit = { 
@@ -48,9 +48,6 @@ icd_conversion_events.1000 = { # Voluntary Conversions##
 					NOT = { pop_type = pop_type:slaves }
 					NOT = { pop_type = pop_type:clergy }
 					NOT = { pop_type = pop_type:tribesmen }
-					location = {
-						local_control >= 0.1
-					}
 					is_protected_pop = yes
 				}
 				split_pop = {
@@ -95,7 +92,6 @@ icd_conversion_events.999 = { # Coercive Conversions##
 		any_province = {
 			has_province_modifier = icd_promote_religion_province_modifier
 		}
-		NOT = { has_game_rule = icd_religious_conversion_vanilla }
 	}
 
 
@@ -108,43 +104,80 @@ icd_conversion_events.999 = { # Coercive Conversions##
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
-
-		# Fork: a promotion whose religion is gone leaves only the penalty. The AI's 48-month variable can lapse before a
-		# modifier that add_and_extend has extended, and the conversion below read the missing variable for every pop.
-		every_province = {
-			limit = {
-				has_province_modifier = icd_promote_religion_province_modifier
-				NOT = { has_variable = promoting_religion }
-			}
-			remove_province_modifier = icd_promote_religion_province_modifier
-		}
-
+		
 		every_province = {
 			limit = {
 				has_province_modifier = icd_promote_religion_province_modifier
 			}
 			every_location_in_province = {
+				limit = { local_control >= 0.1 }				
+				set_variable = {
+					name = icd_coercive_conversion_location_ratio_var
+					value = icd_coercive_conversion_location_ratio
+					days = 1
+				}
+				set_variable = {
+					name = icd_coercive_conversion_location_population_var
+					value = {
+						value = population
+						divide = 200
+					}
+					days = 1
+				}
+				
 				every_pop = {
 					limit = {
-						religion != location.province.var:promoting_religion
+						religion != root.religion
 						owner ?= root
-						is_protected_pop = no
 						pop_type != pop_type:slaves
+						is_protected_pop = no
 					}
-					if = {
-						limit = {
-							NOT = { owner ?= { can_see_situation = situation:reformation } }
-							religion.group = religion_group:christian
-						}
-						add_pop_satisfaction = {
-							value = pop_satisfaction
-							multiply = -1
-						}
+					
+					add_to_temporary_list = icd_coercive_convert_temporary_list
+				}
+			}
+		}
+		
+		every_in_list = {
+            list = icd_coercive_convert_temporary_list
+            split_pop = {
+				size = icd_coercive_conversion_rate
+				religion = root.religion
+			}
+			
+			if = {
+				limit = {
+					OR = {
+						religion.group != religion_group:christian
+						NOT = { owner ?= { can_see_situation = situation:reformation } }
 					}
-					split_pop = {
-						size = icd_coercive_conversion_rate
-						religion = location.province.var:promoting_religion
+				}
+				add_pop_satisfaction = {
+					value = pop_satisfaction
+					multiply = -1
+				}
+			}
+        }
+					
+		if = {
+			limit = {
+				has_variable = icd_convert_a_lot
+			}
+			every_in_list = {
+				list = icd_coercive_convert_temporary_list
+				limit = { 
+					OR = {
+						religion = religion:catholic
+						religion = religion:lutheran
+						religion = religion:calvinist
+						religion = religion:anabaptist
+						religion = religion:unitarian
+						religion = religion:anglican
 					}
+				}
+				split_pop = {
+					size = icd_coercive_conversion_rate_reformation_bonus
+					religion = root.religion
 				}
 			}
 		}
@@ -165,7 +198,6 @@ icd_conversion_events.900 = { # Communal COnversions##
 	outcome = neutral
 		
 	trigger = {
-		NOT = { has_game_rule = icd_religious_conversion_vanilla }
 	}
 
 	hidden = yes
@@ -177,6 +209,7 @@ icd_conversion_events.900 = { # Communal COnversions##
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }	
+		
 		if = {
 			limit = {
 				has_policy = force_slave_conversion
@@ -193,7 +226,8 @@ icd_conversion_events.900 = { # Communal COnversions##
 				}
 			}
 		}
-		###Convert Pagan###
+			
+		###Pagans###
 		if = {
 			limit = {
 				NOT = {
@@ -206,27 +240,39 @@ icd_conversion_events.900 = { # Communal COnversions##
 					is_ai = no
 				}
 			}
-			every_pop = {
-				limit = {
-					icd_is_pagan = yes
-					is_protected_pop = no
-					pop_type != pop_type:slaves
-					owner ?= root
-					location = {
-						"religion_percentage(root.religion)" >= 0.2
-						NOT = {
-							has_location_modifier = icd_religious_zeal
-						}
+			every_owned_location = {
+				limit = { 
+					local_control >= 0.1 
+					"religion_percentage(root.religion)" >= 0.2
+					NOT = {
+						has_location_modifier = icd_religious_zeal
 					}
+				}				
+				set_variable = {
+					name = icd_communal_conversion_rate_location_pagan_ratio_var
+					value = icd_communal_conversion_rate_location_pagan_ratio
+					days = 1
 				}
-				split_pop = {
-					religion = root.religion
-					size = {
-						value = icd_communal_conversion_rate_pagan
+				every_pop = {
+					limit = {
+						religion != root.religion
+						pop_type != pop_type:slaves
+						owner ?= root
+						icd_is_pagan = yes
+						is_protected_pop = no
 					}
+					add_to_temporary_list = icd_communal_convert_pagan_temporary_list
+				}
+			}
+			every_in_list = {
+				list = icd_communal_convert_pagan_temporary_list
+				split_pop = {
+					size = icd_communal_conversion_rate_pagan
+					religion = root.religion
 				}
 			}
 		}
+		###Cultural##
 		
 		if = { ###Culture Conversion###
 			limit = {
@@ -234,15 +280,6 @@ icd_conversion_events.900 = { # Communal COnversions##
 					has_policy = icd_secular_state
 					has_policy = icd_yassa_tolerance
 					has_policy = icd_sulh_i_kul
-				}
-				OR = {
-					AND = {
-						has_variable = icd_confessional_culture
-						root.culture = var:icd_confessional_culture
-					}
-					icd_is_pagan = yes
-					has_policy = icd_ethnic_religion
-					has_policy = icd_custodians
 				}
 				NOT = {
 					is_subject_type = fiefdom
@@ -253,14 +290,27 @@ icd_conversion_events.900 = { # Communal COnversions##
 						religion = var:icd_enforced_religion
 					}
 				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						root.culture = {
-							has_culture_group = culture_group:jewish_group
-						}
+				OR = {
+					AND = {
+						has_variable = icd_confessional_culture
+						root.culture = var:icd_confessional_culture
 					}
+					has_policy = icd_ethnic_religion
+					has_policy = icd_custodians
+					icd_is_pagan = yes
+				}
+			}
+			every_owned_location = {
+				limit = { 
+					local_control >= 0.1 
+					NOT = {
+						has_location_modifier = icd_religious_zeal
+					}
+				}				
+				set_variable = {
+					name = icd_communal_conversion_rate_location_ratio_var
+					value = icd_communal_conversion_rate_location_ratio
+					days = 1
 				}
 				every_pop = {
 					limit = { 
@@ -268,63 +318,40 @@ icd_conversion_events.900 = { # Communal COnversions##
 						religion != root.religion
 						owner ?= root
 						pop_type != pop_type:slaves
-						location = {
-							NOT = {
-								has_location_modifier = icd_religious_zeal
-							}
-						}
 					}
-					split_pop = {
-						religion = root.religion
-						size = {
-							value = icd_communal_conversion_rate
-						}
-					}
+					add_to_temporary_list = icd_communal_convert_temporary_list
 				}
 			}
-			else_if = {
+			if = {
 				limit = {
 					root.culture = {
 						has_culture_group = culture_group:jewish_group
 					}
 				}
 				every_pop = {
-					limit = {
-						religion != root.religion
-						owner ?= root
-						pop_type != pop_type:slaves
-						location = {
-							NOT = {
-								has_location_modifier = icd_religious_zeal
-							}
-						}
-						culture = { has_shared_culture_group = root.culture }
+					limit = { 
+						culture = { has_culture_group = culture_group:jewish_group }
 					}
-					split_pop = {
-						religion = root.religion
-						size = {
-							value = icd_communal_conversion_rate
-						}
-					}
+					add_to_temporary_list = icd_communal_convert_temporary_list
 				}
 			}
-		}
-		
-		
-		if = {
-			limit = {
-				has_variable = icd_bosnian_conversion
-			}
-			every_pop = {
+			if = {
 				limit = {
-					culture = culture:bosnian
-					religion != root.religion
+					has_variable = icd_bosnian_conversion
 				}
-				split_pop = {
-					religion = root.religion
-					size = {
-						value = 0.2
+				every_pop = {
+					limit = {
+						culture = culture:bosnian
+						religion != root.religion
 					}
+					add_to_temporary_list = icd_communal_convert_temporary_list
+				}
+			}
+			every_in_list = {
+				list = icd_communal_convert_temporary_list
+				split_pop = {
+					size = icd_communal_conversion_rate
+					religion = root.religion
 				}
 			}
 		}

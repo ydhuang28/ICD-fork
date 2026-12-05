@@ -1,0 +1,291 @@
+﻿
+###COERCIVE####
+icd_coercive_conversion_location_ratio = {
+	every_pop = {
+		limit = {
+			religion != root.religion
+			owner ?= root
+			pop_type != pop_type:slaves
+			is_protected_pop = no
+		}
+		add = pop_size
+	}
+}
+
+icd_coercive_conversion_rate = {
+	value = pop_size
+	divide = {
+		value = 0
+		add = location.var:icd_coercive_conversion_location_ratio_var
+	}
+	multiply = location.var:icd_coercive_conversion_location_population_var
+	round_to = 0.001
+	
+	add = {
+		value = pop_size
+		divide = {
+			value = 0
+			add = location.var:icd_coercive_conversion_location_ratio_var
+		}
+		multiply = location.var:icd_coercive_conversion_location_population_var
+		multiply = owner.modifier:global_pop_conversion_speed_modifier
+		round_to = 0.001
+	}
+	
+	add = {
+		value = pop_size
+		divide = {
+			value = 0
+			add = location.var:icd_coercive_conversion_location_ratio_var
+		}
+		multiply = location.var:icd_coercive_conversion_location_population_var
+		multiply = location.modifier:local_pop_conversion_speed_modifier
+		round_to = 0.001
+	}
+	if = {
+		limit = {
+			pop_type = pop_type:tribesmen
+		}
+		multiply = 0.5
+	}
+	min = 0
+}
+icd_coercive_conversion_rate_reformation_bonus = {
+	add = {
+		value = {
+			value = pop_size
+			divide = {
+				value = 0
+				add = location.var:icd_coercive_conversion_location_ratio_var
+			}
+			multiply = {
+				value = location.population
+				divide = 50
+			}
+		}
+	}
+	min = 0
+}
+
+###COMMUNAL###
+
+icd_communal_conversion_rate_location_ratio = {
+	every_pop = {
+		limit = {
+			owner ?= root
+			religion != owner.religion
+			culture = root.culture
+			pop_type != pop_type:slaves
+		}
+		add = pop_size
+	}
+}
+
+icd_communal_conversion_rate_location_pagan_ratio = {
+	every_pop = {
+		limit = {
+			owner ?= root
+			religion != owner.religion
+			icd_is_pagan = yes
+			is_protected_pop = no
+			pop_type != pop_type:slaves
+		}
+		add = pop_size
+	}
+}
+
+icd_communal_conversion_rate = {
+	value = pop_size
+	divide = {
+		value = 0
+		add = location.var:icd_communal_conversion_rate_location_ratio_var
+	}
+	multiply = 0.15
+	
+	if = {
+		limit = { owner = { modifier:global_pop_conversion_speed_modifier > 0 } }
+		add = {
+			value = pop_size
+			divide = {
+				value = 0
+				add = location.var:icd_communal_conversion_rate_location_ratio_var
+			}
+			multiply = 0.15
+			multiply = owner.modifier:global_pop_conversion_speed_modifier #100% pop conversion is equal to a +0.01% increase#
+		}
+	}
+	if = {
+		limit = { location ?= { modifier:local_pop_conversion_speed_modifier > 0 } }
+		add = {
+			value = pop_size
+			divide = {
+				value = 0
+				add = location.var:icd_communal_conversion_rate_location_ratio_var
+			}
+			multiply = 0.15
+			multiply = location.modifier:local_pop_conversion_speed_modifier #100% pop conversion is equal to a +0.01% increase#
+		}
+	}
+	if = {
+		limit = {
+			owner ?= {
+				OR = {
+					has_policy = icd_ethnic_religion
+					has_policy = icd_custodians
+				}
+			}
+		}
+		multiply = 1.5
+	}
+	if = {
+		limit = {
+			pop_type = pop_type:tribesmen
+		}
+		multiply = 0.1
+	}
+	min = 0
+}
+
+icd_communal_conversion_rate_pagan = {
+	value = pop_size
+	divide = {
+		value = 0
+		add = location.var:icd_communal_conversion_rate_location_pagan_ratio_var
+	}
+	multiply = 0.15
+	
+	if = {
+		limit = { owner = { modifier:global_pop_conversion_speed_modifier > 0 } }
+		add = {
+			value = pop_size
+			divide = {
+				value = 0
+				add = location.var:icd_communal_conversion_rate_location_pagan_ratio_var
+			}
+			multiply = 0.15
+			multiply = owner.modifier:global_pop_conversion_speed_modifier #100% pop conversion is equal to a +0.01% increase#
+		}
+	}
+	if = {
+		limit = { location ?= { modifier:local_pop_conversion_speed_modifier > 0 } }
+		add = {
+			value = pop_size
+			divide = {
+				value = 0
+				add = location.var:icd_communal_conversion_rate_location_pagan_ratio_var
+			}
+			multiply = 0.15
+			multiply = location.modifier:local_pop_conversion_speed_modifier #100% pop conversion is equal to a +0.01% increase#
+		}
+	}
+	if = {
+		limit = {
+			pop_type = pop_type:tribesmen
+		}
+		multiply = 0.1
+	}
+	min = 0	
+}
+
+icd_voluntary_conversion_rate = {
+	value = 0.0005 ##0.001 equals 0.1%###
+	
+	if = {
+		limit = { pop_satisfaction > 0.25 }
+		add = {
+			value = pop_satisfaction
+			divide = 1000 ##100% pop satisfaction = 0.1%##
+		}
+	}
+	
+	if = {
+		limit = {
+			religion.group != owner.religion.group
+		}
+		add = {
+			value = owner.modifier:tolerance_heathen
+			min = 0
+			divide = 2000 ##1 tolerance = 0.1%##
+		}
+	}
+	
+	if = {
+		limit = {
+			religion.group = owner.religion.group
+		}
+		add = {
+			value = owner.modifier:tolerance_heretic
+			min = 0
+			divide = 2000 ##1 tolerance = 0.1%##
+		}
+	}
+	
+	if = {
+		limit = {
+			is_dhimmi = yes
+			owner ?= {
+				country_has_estate = estate_type:dhimmi_estate
+			}
+		}
+		add = {
+			value = "owner.estate(estate_type:dhimmi_estate).num_privileges"
+			divide = 5000 ##1 privilege = 0.02%, 5 privileges = 0.1##
+		}
+	}
+	
+	if = {
+		limit = {
+			owner ?= {
+				OR = {
+					has_policy = icd_secular_state
+					has_policy = icd_sulh_i_kul
+				}
+			}
+		}
+		add = 0.0015
+	}
+	
+	if = {
+		limit = {
+			location = {
+				province = {
+					any_location_in_province = {
+						any_religious_order_in_location = {
+							order_calling ?= calling:icd_syncretic_calling
+						}
+					}
+				}
+			}
+		}
+		add = 0.001
+	}
+
+	if = {
+		limit = {
+			location = {
+				province = {
+					any_location_in_province = {
+						has_building_with_at_least_one_level = icd_jamatkhana
+					}
+				}
+				owner ?= {
+					religion = religion:nizari_religion
+				}
+			}
+		}
+		add = 0.001
+	}
+	
+	if = {
+		limit = {
+			location = {
+				area = area:levant_area
+			}
+			owner ?= {
+				is_ai = yes
+			}
+		}
+		divide = 4
+	}
+	min = 0
+}

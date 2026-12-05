@@ -82,7 +82,6 @@
 				exists = scope:target_province
 			}
 			scope:target_province = {
-				remove_variable = promoting_religion
 				remove_province_modifier = icd_promote_religion_province_modifier
 			}
 		}

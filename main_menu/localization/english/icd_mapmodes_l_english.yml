@@ -21,7 +21,7 @@
  ICD_HERETIC_TOLERANCE_SHOW: "The [ROOT.GetLocation.GetOwner.GetLongName] currently has a [heretic_tolerance|e] of [ROOT.GetLocation.GetOwner.GetModifierValue('tolerance_heretic')].\n\n[ROOT.GetLocation.Custom('icd_tolerance_map_heretic')]"
  ICD_HEATHEN_TOLERANCE_SHOW: "The [ROOT.GetLocation.GetOwner.GetLongName] currently has a [heathenry_tolerance|e] of [ROOT.GetLocation.GetOwner.GetModifierValue('tolerance_heathen')].\n\n[ROOT.GetLocation.Custom('icd_tolerance_map_heathen')]"
  icd_test_coerce: "[ROOT.GetLocation.Custom('icd_converting_province')]\nCurrent rate of [forced_conversion|e] is #color_green [ROOT.GetLocation.MakeScope.ScriptValue('icd_conversion_rate_province_forced_value')]#! [pops|e] every year.\nCurrent rate of [communal_conversion|e] is #color_green [ROOT.GetLocation.MakeScope.ScriptValue('icd_conversion_rate_province_communal_value')]#! [pops|e] every year.\n\n[forced_conversion|e] Base Value: #color_green [ROOT.GetLocation.MakeScope.ScriptValue('icd_base_value')]#!\nCountry [conversion|e]: [ROOT.GetLocation.GetOwner.GetModifierValue('global_pop_conversion_speed_modifier')]\nLocal [conversion|e]: [ROOT.GetLocation.GetModifierValue('local_pop_conversion_speed_modifier')]" 
- icd_converting_province_key: "[pops|e] here are currently being forcefully converted to [ROOT.GetLocation.GetProvince.MakeScope.GetVariable('promoting_religion').GetReligion.GetName].\n"
+ icd_converting_province_key: "[pops|e] here are currently being forcefully converted to [ROOT.GetLocation.GetOwner.GetReligion.GetName].\n"
  icd_converting_province_alternative_key: "[pops|e] here are not being forcefully converted.\n"
  
  icd_tolerance_map_heathen_very_high: "All [heathen|e] religions are [protected_religions|e]"

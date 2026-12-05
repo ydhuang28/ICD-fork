@@ -8,6 +8,7 @@
 	religious_school = azzabas_school
 
 	definition_modifier = {
+		allow_mysticism_vs_jurisprudence = yes
 		global_merchant_power = 0.05
 		country_cabinet_efficiency = 0.05
 		

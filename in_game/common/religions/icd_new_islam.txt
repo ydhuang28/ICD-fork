@@ -49,8 +49,10 @@ nizari_religion = {
 	language = classical_arabic_dialect
 	
 	religious_school = nizari_school
+	
 
 	definition_modifier = {
+		allow_mysticism_vs_jurisprudence = yes
 		discipline = 0.025
 
 		ban_imports_of_wine = yes
@@ -78,8 +80,10 @@ mustali_religion = {
 	language = classical_arabic_dialect
 	
 	religious_school = mustali_school
+	
 
 	definition_modifier = {
+		allow_mysticism_vs_jurisprudence = yes
 		trade_range_modifier = 0.15
 		diplomatic_range_modifier = 0.1
 		naval_range_modifier = 0.1

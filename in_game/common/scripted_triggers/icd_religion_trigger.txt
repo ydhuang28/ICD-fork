@@ -165,26 +165,17 @@ is_protected_pop = {
 }
 
 icd_is_pagan = {
-	OR = {
-		religion.group = religion_group:folk_african_group
-		religion.group = religion_group:folk_argentinian_group
-		religion.group = religion_group:folk_aridoamerica_group
-		religion.group = religion_group:folk_asian_group
-		religion.group = religion_group:folk_australian_group
-		religion.group = religion_group:folk_brazilian_group
-		religion.group = religion_group:folk_caribbean_group
-		religion.group = religion_group:folk_central_american_group
-		religion.group = religion_group:tonal_group
-		religion.group = religion_group:folk_european_group
-		religion.group = religion_group:folk_melanesian_group
-		religion.group = religion_group:folk_micronesian_group
-		religion.group = religion_group:folk_north_american_group
-		religion.group = religion_group:folk_papuan_group
-		religion.group = religion_group:folk_permic_group
-		religion.group = religion_group:folk_peruvian_group
-		religion.group = religion_group:folk_polynesian_group
-		religion.group = religion_group:folk_se_asian_group
-		religion.group = religion_group:folk_south_american_group
+	NOT = {
+		religion.group = religion_group:christian
+		religion.group = religion_group:muslim
+		religion.group = religion_group:buddhist
+		religion.group = religion_group:dharmic
+		religion.group = religion_group:zoroastrian_group
+		religion.group = religion_group:israelite_group
+		religion.group = religion_group:mandean_group
+		religion.group = religion_group:yazidi_group
+		religion.group = religion_group:manichaean_group
+		religion.group = religion_group:druze_group
 	}
 }
 

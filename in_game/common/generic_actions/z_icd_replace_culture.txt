@@ -286,8 +286,8 @@ TRY_REPLACE:add_tolerated_culture = {
 										culture = scope:actor.culture
 										value = 0
 									}
-									dominant_culture = root
-									dominant_religion = scope:actor.religion
+									dominant_culture ?= root
+									dominant_religion ?= scope:actor.religion
 								}
 							}
 							AND = {
