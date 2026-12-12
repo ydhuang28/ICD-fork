@@ -132,7 +132,7 @@ muslim_flavor.7 = {
 
 		character:tur_mimar_sinan ?= {
   			is_alive = yes
-			owner = root
+			owner ?= root
    		}
 
 		NOT = {	ruler = { has_character_modifier = repaired_masjid_al_haram } }

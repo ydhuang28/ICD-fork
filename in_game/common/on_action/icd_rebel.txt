@@ -1,0 +1,22 @@
+﻿
+on_civil_war_start = {
+	on_actions = {
+		icd_religious_rebel_cooldown
+	}
+}
+icd_religious_rebel_cooldown = {
+	trigger = {
+		scope:rebel = {
+			rebel_category = religious 
+		}
+	}
+
+	effect = {
+		root = {
+			add_country_modifier = {
+				modifier = icd_religious_rebel_recent
+				years = 15
+			}
+		}
+	}
+}

@@ -383,8 +383,9 @@ muslim_school_events.7 = {
 			has_global_variable = neo_sufism
 		}
 		any_owned_location = {
-			NOT = {
-				dominant_religion.group = religion_group:muslim
+			trigger_if = {
+				limit = { exists = dominant_religion }
+				NOT = { dominant_religion.group = religion_group:muslim }
 			}
 			NOT = {
 				has_location_modifier = local_sufi
@@ -405,8 +406,9 @@ muslim_school_events.7 = {
 		hidden_effect = {
 			random_owned_location = {
 				limit = {
-					NOT = {
-						dominant_religion.group = religion_group:muslim
+					trigger_if = {
+						limit = { exists = dominant_religion }
+						NOT = { dominant_religion.group = religion_group:muslim }
 					}
 					NOT = {
 						has_location_modifier = local_sufi
@@ -718,7 +720,7 @@ muslim_school_events.13 = {
 		
 		religion.group = religion_group:muslim
 		any_owned_location = {
-			dominant_religion = owner.religion
+			dominant_religion ?= owner.religion
 			integration_level = core
 			is_capital = no
 			is_city = yes
@@ -737,9 +739,10 @@ muslim_school_events.13 = {
 		hidden_effect = {
 			random_owned_location = {
 				limit = {
-					dominant_religion = owner.religion
+					dominant_religion ?= owner.religion
 					integration_level = core
 					is_capital = no
+					is_city = yes
 					NOT = {	has_location_modifier = agreed_with_mufti }
 					NOT = {	has_location_modifier = disagreed_with_mufti }
 				}
@@ -1025,7 +1028,7 @@ muslim_school_events.17 = {
 		NOT = {	ruler = { has_character_modifier = sought_sufi_sheikh }	}
 		NOT = {	ruler = { has_character_modifier = ruler_not_favoring_sufis }	}
 		any_owned_location = {
-			dominant_religion = owner.religion
+			dominant_religion ?= owner.religion
 			integration_level = core
 			is_capital = no
 			num_pop_type:clergy > 0.01
@@ -1045,7 +1048,7 @@ muslim_school_events.17 = {
 		hidden_effect = {
 			random_owned_location = {
 				limit = {
-					dominant_religion = owner.religion
+					dominant_religion ?= owner.religion
 					integration_level = core
 					is_capital = no
 					num_pop_type:clergy > 0.01

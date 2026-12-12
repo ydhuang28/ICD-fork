@@ -92,10 +92,15 @@ flavor_ayu.1 = { #Formation of Ayutthaya
 		if = {
 			limit = {
 				tag = LAV
+				country_exists = c:ADH
 			}
 			annex_country = { country = c:ADH }
 		}
-		else = {
+		else_if = {
+			limit = {
+				NOT = { tag = LAV }
+				country_exists = c:LAV
+			}
 			annex_country = { country = c:LAV }
 		}
 		if = {

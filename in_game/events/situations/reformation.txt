@@ -132,7 +132,7 @@ reformation.2 = {
 		# Bibles in the vernacular seed Lutheran converts directly
 		ordered_owned_location = {
 			order_by = population
-			limit = { dominant_religion = religion:catholic }
+			limit = { dominant_religion ?= religion:catholic }
 			max = {
 				value = 1
 				add = {
@@ -177,7 +177,7 @@ reformation.2 = {
 		# Bibles in the vernacular seed calvinists converts directly
 		ordered_owned_location = {
 			order_by = population
-			limit = { dominant_religion = religion:catholic }
+			limit = { dominant_religion ?= religion:catholic }
 			max = {
 				value = 1
 				add = {
@@ -1119,8 +1119,10 @@ reformation.13 = { #Migration of Minority
 
 		random_owned_location = {
 			limit = {
-				dominant_religion = { group = root.religion.group }
-				dominant_religion != root.religion
+				dominant_religion ?= {
+					group = root.religion.group
+					NOT = { this = root.religion }
+				}
 			}
 			save_scope_as = target_location
 		}
@@ -1134,13 +1136,16 @@ reformation.13 = { #Migration of Minority
 	option = {
 		name = reformation.13.a
 
-		add_migration = {
-			owner = root
-			from = scope:target_location.province_definition
-			to = scope:escape_target.province_definition
-			religion = scope:target_location.dominant_religion
-			amount = 0.1
-			months = 60
+		if = {
+			limit = { NOT = { scope:target_location.province_definition = scope:escape_target.province_definition } }
+			add_migration = {
+				owner = root
+				from = scope:target_location.province_definition
+				to = scope:escape_target.province_definition
+				religion = scope:target_location.dominant_religion
+				amount = 0.1
+				months = 60
+			}
 		}
 	}
 
@@ -1291,7 +1296,10 @@ reformation.15 = { #Monastery joins the reformation
 				cost_multiplier = 0.6
 				cost_multiplier_reason = "clergy_cheap_sponsorship"
 			}
-			destroy_building = "building(building_type:lutheran_preachers|root)"
+			if = {
+				limit = { has_building = building_type:lutheran_preachers }
+				destroy_building = "building(building_type:lutheran_preachers|root)"
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 	}

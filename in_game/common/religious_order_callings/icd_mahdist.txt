@@ -15,9 +15,9 @@
 		}
 	}
 	location_modifier = {
-		local_crown_estate_power = -0.5
-		local_pop_join_rebel_threshold = 0.1
-		local_levy_size_modifier = 1.0
+		local_crown_estate_power = -1.0
+		local_pop_join_rebel_threshold = 0.2
+		local_levy_size_modifier = 0.5
 		local_manpower = 0.005
 	}
 	country_modifier = {

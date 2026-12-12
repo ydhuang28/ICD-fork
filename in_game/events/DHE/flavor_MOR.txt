@@ -402,15 +402,12 @@ flavor_mor.6 = { #CONSPIRATION
 			}
 			add_character_modifier = { modifier = permanently_banned_from_cabinet years = -1 mode = add_and_extend }
 		}
+		trigger_event_silently = { id = flavor_mor.7 months = { 2 6 } }
 	}
 	option = {
 		name = flavor_mor.6.b
 
 		add_political_influence = political_influence_weak_penalty
-	}
-
-	after = {
-		trigger_event_silently = { id = flavor_mor.7 months = { 2 6 } }
 	}
 }
 
@@ -2665,10 +2662,7 @@ flavor_mor.1000 = {
 			}
 			hire_mercenary = scope:ottoman_merc_scope
 
-			transfer_yearly_gold = {
-				target = scope:target_country
-				value = 1
-			}
+			transfer_gold_effect_bounded = { target = scope:target_country scale = -3 min = 3 max = 1500 }
 		}
 
 		scope:target_country = { trigger_event_silently = flavor_mor.1001 }
@@ -2728,10 +2722,7 @@ flavor_mor.1001 = {
 			}
 			hire_mercenary = scope:ottoman_merc_scope
 
-			transfer_yearly_gold = {
-				target = scope:target_country
-				value = 1
-			}
+			transfer_gold_effect_bounded = { target = scope:target_country scale = -3 min = 3 max = 1500 }
 		}
 	}
 
@@ -2859,10 +2850,7 @@ flavor_mor.1100 = {
 				type = pop_type:slaves
 			}
 
-			transfer_yearly_gold = {
-				target = scope:target_country
-				value = 1
-			}
+			transfer_gold_effect_bounded = { target = scope:target_country scale = -2 min = 2 max = 1000 }
 		}
 
 		scope:target_country = {
@@ -2917,10 +2905,7 @@ flavor_mor.1101 = {
 		}
 
 		scope:prev_country = {
-			transfer_yearly_gold = {
-				target = root
-				value = 1
-			}
+			transfer_gold_effect_bounded = { target = root scale = -2 min = 2 max = 1000 }
 		}
 	}
 

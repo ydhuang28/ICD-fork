@@ -1475,4 +1475,7 @@ icd_religion_setup = {
 	c:OGL = {
 		set_religious_school = religious_school:azzabas_school
 	}
+	c:HLL = {
+		set_religious_school = religious_school:usuli_school
+	}
 }

@@ -965,7 +965,13 @@ flavor_mei.122 = {
 flavor_mei.130 = { #An Imperial Offer (Emperor)
 	type = country_event
 	title = flavor_mei.130.title
-	desc = flavor_mei.130.desc
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { tag = MEI } desc = flavor_mei.130.desc_emperor_mei }
+			triggered_desc = { trigger = { tag = SWB } desc = flavor_mei.130.desc_emperor_swb }
+			triggered_desc = { desc = flavor_mei.130.desc }
+		}
+	}
 	outcome = neutral
 
 	fire_only_once = yes
@@ -980,6 +986,7 @@ flavor_mei.130 = { #An Imperial Offer (Emperor)
 				international_organization = international_organization:hre
 			}
 		}
+		country_exists = c:MEI
 		OR = {
 			AND = {
 				c:SWB = {
@@ -1022,6 +1029,7 @@ flavor_mei.130 = { #An Imperial Offer (Emperor)
 		}
 		if = {
 			limit = {
+				NOT = { tag = SWB }
 				c:SWB = {
 					is_human = yes
 				}
@@ -1035,16 +1043,27 @@ flavor_mei.130 = { #An Imperial Offer (Emperor)
 	option = {
 		name = flavor_mei.130.a
 		historical_option = yes
+		if = {
+			limit = { NOT = { tag = MEI } }
+			c:MEI = {
+				add_opinion = { target = international_organization:hre.leader_country modifier = opinion_pleased }
+			}
+		}
+		else = {
+			custom_tooltip = flavor_mei.131.tt
+		}
 		c:MEI = {
-			add_opinion = { target = international_organization:hre.leader_country modifier = opinion_pleased }
 			trigger_event_silently = { id = flavor_mei.131 }
 		}
 	}
 
 	option = {
 		name = flavor_mei.130.b
-		c:MEI = {
-			add_opinion = { target = international_organization:hre.leader_country modifier = opinion_insulted }
+		if = {
+			limit = { NOT = { tag = MEI } }
+			c:MEI = {
+				add_opinion = { target = international_organization:hre.leader_country modifier = opinion_insulted }
+			}
 		}
 	}
 
@@ -1055,7 +1074,12 @@ flavor_mei.131 = { #An Imperial Offer (Emperor)
 	hide_portraits = yes
 	type = country_event
 	title = flavor_mei.131.title
-	desc = flavor_mei.131.desc
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { international_organization:hre.leader_country ?= root } desc = flavor_mei.131.desc_emperor_mei }
+			triggered_desc = { desc = flavor_mei.131.desc }
+		}
+	}
 	outcome = neutral
 
 	fire_only_once = yes
@@ -1608,9 +1632,9 @@ flavor_mei.200 = { #A Generous Gift
 	trigger = {
 		#The Emperor of the HRE is the ruler of UBV
 		international_organization:hre.leader_country ?= {
-			ruler = root.ruler
-			ruler = character:ubv_ludwig_iv_wittelsbach
+			ruler ?= { this = character:ubv_ludwig_iv_wittelsbach }
 		}
+		root.ruler ?= { this = character:ubv_ludwig_iv_wittelsbach }
 		#The ruler of Meissen is the son-in-law of the Emperor of the HRE
 		country_exists = c:MEI
 		c:MEI.ruler ?= {

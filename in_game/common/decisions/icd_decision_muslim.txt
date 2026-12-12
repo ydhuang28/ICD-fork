@@ -66,17 +66,27 @@ icd_disband_the_iqta_system = {
 
 icd_establish_shia_sufi_order = {
 	decision_category = religious_decisions
-	only_once = yes
 
 	potential = {
 		religion = religion:shia
+		NOT = {
+			AND = {
+				has_global_variable = icd_internalized_calling_shia_order
+				has_global_variable = icd_expressive_calling_shia_order
+				has_global_variable = icd_civic_calling_shia_order
+				has_global_variable = icd_mortifying_calling_shia_order
+			}
+		}
 	}
 	
 	allow = {
-		any_owned_location = {
-			is_holding_of_any_religious_order = yes
+		OR = {
+			country_rank = country_rank:rank_empire
+			country_rank = country_rank:rank_kingdom
 		}
-		current_year > 1400
+		NOT = {
+			has_cooldown = icd_shia_order_cooldown
+		}
 	}
 	
 	ai_will_do = {
@@ -96,12 +106,25 @@ icd_establish_shia_sufi_order = {
 		name = icd_establish_shia_sufi_order.a
 		
 		effect = {
-			random_owned_location = {
-				found_religious_order = {
-					type = religious_order_type:icd_sufi_order
-					calling = calling:icd_internalized_calling
-					religion = religion:shia
+			if = {
+				limit = { NOT = { has_global_variable = icd_internalized_calling_shia_order } }
+				custom_tooltip = icd_internalized_calling_shia_order_tt
+				random_owned_location = {
+					limit = { is_holding_of_any_religious_order = no }
+					found_religious_order = {
+						type = religious_order_type:icd_sufi_order
+						calling = calling:icd_internalized_calling
+						religion = religion:shia
+					}
 				}
+				set_global_variable = icd_internalized_calling_shia_order
+				add_cooldown = {
+					type = icd_shia_order_cooldown
+					years = 5
+				}
+			}
+			else = {
+				custom_tooltip = icd_shia_order_created_already
 			}
 		}
 	}
@@ -109,13 +132,32 @@ icd_establish_shia_sufi_order = {
 	option = { ## externalised ###
 		name = icd_establish_shia_sufi_order.b
 		
+		trigger = {
+			NOT = {
+				has_global_variable = icd_expressive_calling_shia_order
+			}
+		}
+		
 		effect = {
-			random_owned_location = {
-				found_religious_order = {
-					type = religious_order_type:icd_sufi_order
-					calling = calling:icd_expressive_calling
-					religion = religion:shia
+			if = {
+				limit = { NOT = { has_global_variable = icd_expressive_calling_shia_order } }
+				custom_tooltip = icd_expressive_calling_shia_order_tt
+				random_owned_location = {
+					limit = { is_holding_of_any_religious_order = no }
+					found_religious_order = {
+						type = religious_order_type:icd_sufi_order
+						calling = calling:icd_expressive_calling
+						religion = religion:shia
+					}
 				}
+				set_global_variable = icd_expressive_calling_shia_order
+				add_cooldown = {
+					type = icd_shia_order_cooldown
+					years = 5
+				}
+			}
+			else = {
+				custom_tooltip = icd_shia_order_created_already
 			}
 		}
 	}
@@ -123,13 +165,32 @@ icd_establish_shia_sufi_order = {
 	option = { ## civic ###
 		name = icd_establish_shia_sufi_order.c
 		
+		trigger = {
+			NOT = {
+				has_global_variable = icd_civic_calling_shia_order
+			}
+		}
+		
 		effect = {
-			random_owned_location = {
-				found_religious_order = {
-					type = religious_order_type:icd_sufi_order
-					calling = calling:icd_civic_calling
-					religion = religion:shia
+			if = {
+				limit = { NOT = { has_global_variable = icd_civic_calling_shia_order } }
+				custom_tooltip = icd_civic_calling_shia_order_tt
+				random_owned_location = {
+					limit = { is_holding_of_any_religious_order = no }
+					found_religious_order = {
+						type = religious_order_type:icd_sufi_order
+						calling = calling:icd_civic_calling
+						religion = religion:shia
+					}
 				}
+				set_global_variable = icd_civic_calling_shia_order
+				add_cooldown = {
+					type = icd_shia_order_cooldown
+					years = 5
+				}
+			}
+			else = {
+				custom_tooltip = icd_shia_order_created_already
 			}
 		}
 	}
@@ -137,13 +198,32 @@ icd_establish_shia_sufi_order = {
 	option = { ## mortifying ###
 		name = icd_establish_shia_sufi_order.d
 		
+		trigger = {
+			NOT = {
+				has_global_variable = icd_mortifying_calling_shia_order
+			}
+		}
+		
 		effect = {
-			random_owned_location = {
-				found_religious_order = {
-					type = religious_order_type:icd_sufi_order
-					calling = calling:icd_mortifying_calling
-					religion = religion:shia
+			if = {
+				limit = { NOT = { has_global_variable = icd_mortifying_calling_shia_order } }
+				custom_tooltip = icd_mortifying_calling_shia_order_tt
+				random_owned_location = {
+					limit = { is_holding_of_any_religious_order = no }
+					found_religious_order = {
+						type = religious_order_type:icd_sufi_order
+						calling = calling:icd_mortifying_calling
+						religion = religion:shia
+					}
 				}
+				set_global_variable = icd_mortifying_calling_shia_order
+				add_cooldown = {
+					type = icd_shia_order_cooldown
+					years = 5
+				}
+			}
+			else = {
+				custom_tooltip = icd_shia_order_created_already
 			}
 		}
 	}
@@ -388,7 +468,7 @@ icd_claim_mahdi = {
 				has_variable = icd_possible_mahdi_claim
 			}
 			AND = {
-				num_locations < 2
+				num_locations < 4
 				num_subjects = 0
 			}
 		}
@@ -397,8 +477,15 @@ icd_claim_mahdi = {
 	ai_will_do = {
 		if = {
 			limit = {
+				current_year < 1420
+			}
+			value = -500
+		}
+		else_if = {
+			limit = {
 				ruler = {
 					age_in_years < 30
+					religion = religion:shia
 				}
 			}
 			value = 500

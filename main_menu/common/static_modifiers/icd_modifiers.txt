@@ -200,3 +200,10 @@ icd_khuruj_modifier = {
 	stability_investment = -0.05
 	
 }
+icd_religious_rebel_recent = {
+	game_data = {
+		category = country
+		decaying = yes
+	}
+	monthly_religious_rebel_growth = -2.0
+}

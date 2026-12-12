@@ -23,6 +23,34 @@
 		value = 0.05
 	}
 	
+	on_calc_effect = {
+		random = {
+			chance = 2
+			
+			religion:shia = {
+				random_religious_order_in_religion = {
+					limit = { order_calling ?= calling:icd_mahdist_calling }
+					save_scope_as = icd_movement_order
+				}
+			}
+			random_location_with_movement = {
+				limit = { 
+					OR = {
+						dominant_religion = religion:sunni
+						dominant_religion = religion:shia
+					}
+					OR = {
+						region = region:caucasus_region
+						region = region:crescent_region
+						region = region:persia_region
+					}
+					is_holding_of_any_religious_order = no
+				}
+				attach_to_religious_order = scope:icd_movement_order
+			}
+		}
+	}
+	
 	required_cultures = { iraqi_culture khorasani_culture turkoman_culture turkmen_culture mongolian_culture oirat_culture azeri_culture 
 		kurdish_culture lur_culture
 	}
@@ -53,7 +81,7 @@
 		}
 		else_if = {
 			limit = {
-				religion:sunni = {
+				religion:shia = {
 					any_religious_order_in_religion = {
 						order_calling ?= calling:icd_mahdist_calling
 						any_location_in_religious_order = {

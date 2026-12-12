@@ -92,7 +92,7 @@ reformation.2 = {
 		# Bibles in the vernacular seed Lutheran converts directly
 		ordered_owned_location = {
 			order_by = population
-			limit = { dominant_religion = religion:catholic }
+			limit = { dominant_religion ?= religion:catholic }
 			max = {
 				value = 1
 				add = {
@@ -137,7 +137,7 @@ reformation.2 = {
 		# Bibles in the vernacular seed calvinists converts directly
 		ordered_owned_location = {
 			order_by = population
-			limit = { dominant_religion = religion:catholic }
+			limit = { dominant_religion ?= religion:catholic }
 			max = {
 				value = 1
 				add = {

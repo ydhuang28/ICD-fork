@@ -3128,7 +3128,7 @@ flavor_ira.47 = {
 		location:ardabil = {
 			is_capital = no
 		}
-		religious_school = religious_school:safavid_school
+		religious_school ?= religious_school:safavid_school
 		NOT = { country_exists = c:ABL }
 		always = no
 	}
@@ -3270,7 +3270,7 @@ flavor_ira.48 = {
 		ruler_or_regent ?= {
 			mil >= 80
 		}
-		religious_school = religious_school:safavid_school
+		religious_school ?= religious_school:safavid_school
 	}
 
 	illustration_tags = {

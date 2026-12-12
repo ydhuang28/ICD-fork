@@ -6,8 +6,8 @@
 	ignore_ruler = yes
 	potential = {
 		NOR = {
-			succession_law = heir_selection:fratricide_succesion
-			succession_law = heir_selection:unigeniture
+			succession_law ?= heir_selection:fratricide_succesion
+			succession_law ?= heir_selection:unigeniture
 		}
 	}
 	allowed_estates = { nobles_estate }
@@ -54,8 +54,8 @@ agnatic_seniority = {
 	ignore_ruler = yes
 	potential = {
 		NOR = {
-			succession_law = heir_selection:fratricide_succesion
-			succession_law = heir_selection:unigeniture
+			succession_law ?= heir_selection:fratricide_succesion
+			succession_law ?= heir_selection:unigeniture
 		}
 	}
 	allowed_estates = { nobles_estate }
