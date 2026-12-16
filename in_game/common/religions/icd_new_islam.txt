@@ -59,7 +59,6 @@ nizari_religion = {
 		ban_imports_of_beer = yes
 		ban_imports_of_liquor = yes
 
-		allow_mysticism_vs_jurisprudence = yes
 	}
 	
 	opinions = {
@@ -94,7 +93,6 @@ mustali_religion = {
 		ban_imports_of_beer = yes
 		ban_imports_of_liquor = yes
 
-		allow_mysticism_vs_jurisprudence = yes
 	}
 	
 	opinions = {

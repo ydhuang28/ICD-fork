@@ -1,300 +1,62 @@
 ﻿
 icd_politics_setup = {
+	
 
 	every_country = {
+		limit = {
+			religion.group = religion_group:muslim
+		}
+		remove_law = law:sharia_law
 		if = {
 			limit = {
-				religion.group = religion_group:muslim
-				NOT = {
-					government_type = government_type:steppe_horde
-					government_type = government_type:tribe
-				}
-				NOT = {
-					has_reform = government_reform:anatolian_beylik
-					culture = culture:mozabite
-					capital.sub_continent = sub_continent:west_africa
-					capital.sub_continent = sub_continent:east_africa
-					capital.sub_continent = sub_continent:south_east_asia
-				}
+				has_law = marriage_law
 			}
-			add_policy = policy:icd_tax_contracting
+			add_policy = policy:muslim_marriage
 		}
-		else_if = {
+		if = {
 			limit = {
-				OR = {
-					tag = FRI
-					has_reform = government_reform:peasant_republic_reform
-					tag = DIT
-					tag = URI
-					tag = SYZ
-					AND = {
-						government_type = government_type:republic
-						OR = {
-							culture = culture:high_alemannic
-							culture = culture:rhine_alemannic
-							culture = culture:swabian
-							culture = culture:southern_bavarian
-							culture = culture:romansh
-						}
-						capital ?= {
-							location_rank = location_rank:rural_settlement
-						}
-					}
-				}
+				succession_law = heir_selection:cognatic_primogeniture
+				NOT = { capital.sub_continent = sub_continent:west_africa }
 			}
-			add_policy = policy:icd_communal_assemblies
-		}
-		else_if = {
-			limit = {
-				religion.group = religion_group:christian
-				government_type = government_type:republic
-			}
-			add_policy = policy:icd_appointed_domains
-		}
-		else_if = {
-			limit = {
-				OR = {
-					religion.group = religion_group:christian
-					tag = LIT
-					tag = MAL
-					is_subject_of = c:MAL
-					tag = KBO
-					tag = MAK
-					culture = { has_culture_group = culture_group:tibetan_group }
-					culture = culture:uyghur_culture
-					tag = DHF
-				}
-				NOT = {
-					tag = ENG
-					tag = CAS
-					tag = POR
-					tag = MOS
-					culture = culture:muscovite
-					culture = culture:smolenskian_culture
-					culture = { has_culture_group = culture_group:greek_group }
-					tag = CRT
-				}
-				NOT = {
-					government_type = government_type:steppe_horde
-					government_type = government_type:tribe
-				}
-			}
-			add_policy = policy:icd_local_courts
-		}
-		else_if = {
-			limit = {
-				OR = {
-					culture = { has_culture_group = culture_group:greek_group }
-					tag = JAP
-				}
-			}
-			add_policy = policy:icd_service_contracting
-		}
-		else_if = {
-			limit = {
-				OR = {
-					religion.group = religion_group:christian
-					religion.group = religion_group:dharmic
-					has_reform = government_reform:anatolian_beylik
-					tag = DBD
-					tag = DGL
-				}
-				NOT = {
-					has_reform = government_reform:mandala_system
-					tag = CHA
-				}
-			}
-			add_policy = policy:icd_commissioned_officials
-		}
-		else_if = {
-			limit = {
-				OR = {
-					tag = KOR
-					tag = SYG
-					tag = SSG
-				}
-			}
-			add_policy = policy:icd_salaried_appointments
-		}
-		else_if = {
-			limit = {
-				OR = {
-					has_reform = government_reform:altepetl
-				}
-			}
-			add_policy = policy:icd_tributary_relations
-		}
-		else_if = {
-			limit = {
-				OR = {
-					government_type = government_type:steppe_horde
-					tag = CHI
-				}
-			}
-			add_policy = policy:icd_kin_domains
-		}
-		else = {
-			add_policy = policy:icd_decentralised_authority
+			change_heir_selection = heir_selection:agnatic_seniority
 		}
 	}
 	
-	religion_group:muslim = {
-		every_country_in_religion_group = {
-			if = {
-				limit = {
-					estate_privilege:icd_dhimmi_communities_protection = {
-						is_implementable_in = prev
-					}
-				}
-				grant_estate_privilege = estate_privilege:icd_dhimmi_communities_protection
-			}
-			if = {
-				limit = {
-					has_estate_privilege = estate_privilege:dhimmi_abrahamic_communities
-				}
-				revoke_estate_privilege = estate_privilege:dhimmi_abrahamic_communities
-			}
-			if = {
-				limit = {
-					has_estate_privilege = estate_privilege:dhimmi_pact_of_umar
-				}
-				revoke_estate_privilege = estate_privilege:dhimmi_pact_of_umar
-			}
-			if = {
-				limit = {
-					has_estate_privilege = estate_privilege:dharmic_dhimmi_communities
-				}
-				revoke_estate_privilege = estate_privilege:dharmic_dhimmi_communities
-			}
-			remove_law = law:sharia_law
-			if = {
-				limit = {
-					has_law = marriage_law
-				}
-				add_policy = policy:muslim_marriage
-			}
-			if = {
-				limit = {
-					succession_law = heir_selection:cognatic_primogeniture
-					NOT = { capital.sub_continent = sub_continent:west_africa }
-				}
-				change_heir_selection = heir_selection:agnatic_seniority
-			}
-			if = {
-				limit = {
-					OR = {
-						tag = GRA
-						tag = MOR
-					}
-				}
-				set_variable = icd_christian_dhimmi_disabled
-			} 
-			if = {
-				limit = {
-					religion_group_percentage_in_country = {
-						religion_group = religion_group:zoroastrian_group
-						value > 0
-					}
-				}
-				set_variable = icd_iranic_dhimmi_disabled
-			}
-			if = {
-				limit = {
-					religion_group_percentage_in_country = {
-						religion_group = religion_group:buddhist
-						value > 0
-					}
-				}
-				set_variable = icd_buddhist_dhimmi_disabled
-			}
-			
-			if = {
-				limit = {
-					"estate(estate_type:dhimmi_estate)" = {
-						num_privileges < 4
-					}
-					NOT = {
-						has_estate_privilege = estate_privilege:dhimmi_land_rights
-					}
-				}
-				grant_estate_privilege = estate_privilege:dhimmi_land_rights
-			}
-			if = {
-				limit = {
-					has_policy = sharia_law_policy
-					OR = {
-						government_type = government_type:tribe
-						government_type = government_type:steppe_horde
-					}
-				}
-				add_policy = policy:icd_autonomous_jurists
-			}
-			if = {
-				limit = {
-					has_policy = sharia_law_policy
-					NOT = {
-						government_type = government_type:tribe
-						government_type = government_type:steppe_horde
-					}
-				}
-				add_policy = policy:icd_institutionalized_qadi
-			}
-			if = {
-				limit = {
-					"estate(estate_type:dhimmi_estate)" = {
-						num_privileges < 4
-					}
-					NOT = {
-						has_estate_privilege = estate_privilege:dhimmi_legal_autonomy
-					}
-				}
-				grant_estate_privilege = estate_privilege:dhimmi_legal_autonomy
-			}
-			if = {
-				limit = {
-					capital.sub_continent = sub_continent:west_africa
-				}
-				set_variable = icd_iqta_disabled
-			}
-			if = {
-				limit = {
-					NOT = { capital.sub_continent = sub_continent:west_africa }
-					has_law = iqta_law
-				}
-				set_parliament_type = parliament_type:icd_consultation
-			}
-			if = {
-				limit = {
-					OR = {
-						government_type = government_type:tribe
-						government_type = government_type:steppe_horde
-						has_variable = icd_iqta_disabled
-					}
-				}
-				remove_law = law:iqta_law
+	every_country = {
+		limit = {
+			capital.sub_continent = sub_continent:west_africa
+			religion.group = religion_group:muslim
+		}
+		set_variable = icd_iqta_disabled
+	}
+	every_country = {
+		limit = {
+			NOT = { capital.sub_continent = sub_continent:west_africa }
+			religion.group = religion_group:muslim
+			has_law = iqta_law
+		}
+		set_parliament_type = parliament_type:icd_consultation
+	}
+	every_country = {
+		limit = {
+			religion ?= {
+				group ?= religion_group:muslim
+			}	
+			OR = {
+				government_type = government_type:tribe
+				government_type = government_type:steppe_horde
+				has_variable = icd_iqta_disabled
 			}
 		}
+		remove_law = law:iqta_law
 	}
+	
 	c:MAM = {
 		grant_estate_privilege = estate_privilege:icd_druze_emirs
-		grant_estate_privilege = estate_privilege:icd_protected_military_tradition
-		grant_estate_privilege = estate_privilege:icd_soldiers_in_the_administration
-		grant_estate_privilege = estate_privilege:icd_military_court_life
-		grant_estate_privilege = estate_privilege:icd_autonomous_commanders
-		grant_estate_privilege = estate_privilege:icd_full_professionalization_of_the_army
-		grant_estate_privilege = estate_privilege:icd_veteran_benefits
-		grant_estate_privilege = estate_privilege:icd_increased_salaries
-		grant_estate_privilege = estate_privilege:icd_military_identity
 		revoke_estate_privilege = estate_privilege:dhimmi_promote_tolerance
-		revoke_estate_privilege = estate_privilege:nobles_land_rights
-		revoke_estate_privilege = estate_privilege:noble_marriage_rights
-		revoke_estate_privilege = estate_privilege:banal_lordship
-		revoke_estate_privilege = estate_privilege:primacy_of_nobility
-		revoke_estate_privilege = estate_privilege:feudal_mercenary_contracts
 		add_policy = policy:icd_four_appointed_chiefs
 		add_policy = policy:land_acquisition
 	}
-	
 	c:AMR = {
 		grant_estate_privilege = estate_privilege:icd_druze_emirs
 	}
@@ -329,6 +91,38 @@ icd_politics_setup = {
 			}
 			add_accepted_culture = culture:german_silesian
 		}
+	}
+	
+	every_country = {
+		limit = {
+			religion.group = religion_group:muslim
+			"estate(estate_type:dhimmi_estate)" = {
+				num_privileges < 4
+			}
+			NOT = {
+				has_estate_privilege = estate_privilege:dhimmi_land_rights
+			}
+		}
+		grant_estate_privilege = estate_privilege:dhimmi_land_rights
+	}
+	every_country = {
+		limit = {
+			religion.group = religion_group:muslim
+			has_policy = sharia_law_policy
+		}
+		add_policy = policy:icd_autonomous_jurists
+	}
+	every_country = {
+		limit = {
+			religion.group = religion_group:muslim
+			"estate(estate_type:dhimmi_estate)" = {
+				num_privileges < 4
+			}
+			NOT = {
+				has_estate_privilege = estate_privilege:dhimmi_legal_autonomy
+			}
+		}
+		grant_estate_privilege = estate_privilege:dhimmi_legal_autonomy
 	}
 	
 	c:MVA = {
@@ -695,5 +489,71 @@ icd_politics_setup = {
 		}
 		add_policy = policy:persianate
 	}
+	
+	
+	
+	every_country = {
+		limit = {
+			religion ?= {
+				group ?= religion_group:muslim
+			}
+			religious_unity < 1.0
+		}
+		if = {
+			limit = {
+				OR = {
+					tag = GRA
+					tag = MOR
+				}
+			}
+			set_variable = icd_christian_dhimmi_disabled
+		} 
+		if = {
+			limit = {
+				religion_group_percentage_in_country = {
+					religion_group = religion_group:zoroastrian_group
+					value > 0
+				}
+			}
+			set_variable = icd_iranic_dhimmi_disabled
+		}
+		if = {
+			limit = {
+				religion_group_percentage_in_country = {
+					religion_group = religion_group:buddhist
+					value > 0
+				}
+			}
+			set_variable = icd_buddhist_dhimmi_disabled
+		}
+	}
 
+	every_country = {
+		limit = {
+			estate_privilege:icd_dhimmi_communities_protection = {
+				is_implementable_in = prev
+			}
+		}
+		grant_estate_privilege = estate_privilege:icd_dhimmi_communities_protection
+	}
+	every_country = {
+		limit = {
+			has_estate_privilege = estate_privilege:dhimmi_abrahamic_communities
+		}
+		revoke_estate_privilege = estate_privilege:dhimmi_abrahamic_communities
+	}
+	every_country = {
+		limit = {
+			has_estate_privilege = estate_privilege:dhimmi_pact_of_umar
+		}
+		revoke_estate_privilege = estate_privilege:dhimmi_pact_of_umar
+	}
+	every_country = {
+		limit = {
+			has_estate_privilege = estate_privilege:dharmic_dhimmi_communities
+		}
+		revoke_estate_privilege = estate_privilege:dharmic_dhimmi_communities
+	}
+
+	
 }

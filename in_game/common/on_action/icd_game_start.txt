@@ -8,7 +8,13 @@ on_game_start = {
 	}
 }
 
+on_character_created = {
+	
+	on_actions = {
+		icd_character_culture_on_action
+	}
 
+}
 
 icd_culture_on_action = {
 	trigger = {
@@ -16,7 +22,6 @@ icd_culture_on_action = {
 	}
 	
 	effect = {
-		icd_estate_more_setup = yes
 		icd_cultural_setup = yes
 		icd_religion_setup = yes
 		icd_remove_accepted_tolerated_cultures = yes
@@ -26,7 +31,6 @@ icd_culture_on_action = {
 		icd_romani_setup = yes
 		icd_religious_view_setup = yes
 		icd_create_nizari_imamate = yes
-		icd_land_ownership_setup = yes
 	}
 
 }
@@ -41,6 +45,17 @@ icd_culture_on_action_majority = {
 	}
 
 }
+icd_character_culture_on_action = {
+	trigger = {
+		always = yes
+	}
+	
+	effect = {
+		icd_character_culture_change = yes
+	}
+
+}
+
 
 on_new_age = {
 		
