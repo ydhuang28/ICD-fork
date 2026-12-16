@@ -5,3 +5,8 @@
 	}
 	raw_material_in_province_impact = 0.025
 }
+REPLACE:recruitment_law_advance = {
+	age = age_2_renaissance
+	requires = recruitment_improvements_renaissance
+	pure_tooltip_entry = icd_recruitment_law_new
+}

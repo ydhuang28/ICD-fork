@@ -1,0 +1,67 @@
+﻿
+REPLACE:tribes_estate = {
+	type = country
+
+	###ICD####
+	text = {
+		localization_key = icd_tribes_estate_arabic
+		trigger = {			
+			"estate(estate_type:tribes_estate)" = {
+				dominant_culture ?= {
+					language = language:arabic_language
+				}
+			}
+		}	
+	}
+	
+	
+	###icd end###
+
+	text = {
+		localization_key = tribes_estate_gaelic
+		trigger = {			
+			any_primary_or_accepted_culture = {
+				has_culture_group = culture_group:celtic_group
+			}
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate_qizilbash
+		trigger = {
+			OR = {
+				culture.language = language:persian_language
+				court_language = language:persian_language
+			}
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate_barbaroi
+		trigger = {
+			OR = {
+				court_language = language:greek_language
+				culture.language = language:greek_language
+			}
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate_plemena
+		trigger = {			
+			culture.dialect = dialect:ukrainian_dialect
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate_chibaloob
+		trigger = {
+			court_language = language:maya_language
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate
+		fallback = yes
+	}
+}

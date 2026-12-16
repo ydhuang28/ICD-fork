@@ -1,1 +1,335 @@
-﻿
+﻿#notables_estate = {
+#	color = rgb { 108 183 160 }
+#	tax_per_pop = 70
+#	rival = -0.01
+#	alliance = 0.01
+#
+#	characters_have_dynasty = sometimes # new characters always spawn with a dynasty
+#	can_generate_mercenary_leaders = no
+#	bank = no #can and will loan money
+#
+#	revolt_court_language = court_language
+#	
+#	#multiplied with (satisfaction - LOW_SATISFACTION_THRESHOLD)
+#	satisfaction = {
+#		monthly_political_influence = 0.2
+#		legislative_efficiency = 0.3
+#	}
+#	
+#	#multiplied with (relative_power - LOW_POWER_THRESHOLD) if > LOW_POWER_THRESHOLD
+#	high_power = {
+#		notables_estate_max_tax = -1.0
+#		global_bureaucracy_entrenchment_speed_modifier = 2.0
+#		global_pop_assimilation_speed_modifier = 1.0
+#		global_pop_promotion_speed_modifier = 0.5
+#		monthly_legitimacy = high_power_estate_government_power_penalty
+#		monthly_republican_tradition = high_power_estate_government_power_penalty
+#		monthly_devotion = high_power_estate_government_power_penalty
+#		monthly_horde_unity = high_power_estate_government_power_penalty
+#		monthly_tribal_cohesion = high_power_estate_government_power_penalty
+#	}
+#	
+#	
+#	#multiplied with -(relative_power - LOW_POWER_THRESHOLD) if < LOW_POWER_THRESHOLD
+#	low_power = {
+#		notables_estate_max_tax = 0.5
+#	}
+#	
+#	opinion = {
+#		if = {
+#			limit = { country_exists = scope:target }
+#			add = {
+#				desc = "ESTATE_OPINION_BASE"
+#				value = "opinion(scope:target)"
+#				multiply = 0.05
+#			}
+#
+#			if = {
+#				limit = {
+#					scope:target = {
+#						has_discriminated_culture = root.culture
+#					}
+#				}
+#				add = {
+#					desc = "ESTATE_OPINION_TARGET_DISCRIMINATES_OUR_CULTURE"
+#					value = -50
+#				}
+#			}
+#
+#			add = {
+#				desc = "ESTATE_OPINION_PRESTIGE"
+#				value = prestige
+#				subtract = scope:target.prestige
+#				multiply = 0.05
+#			}
+#		
+#			add = {
+#				desc = "ESTATE_OPINION_"
+#				value = power_projection
+#				subtract = scope:target.power_projection
+#				multiply = 0.1
+#			}
+#		
+#			add = {
+#				desc = "aristocracy_vs_plutocracy"
+#				value = {
+#					value = scope:target.societal_value:aristocracy_vs_plutocracy
+#					subtract = societal_value:aristocracy_vs_plutocracy
+#					multiply = 1
+#					divide = 10
+#				}
+#			}
+#		
+#			add = {
+#				desc = "serfdom_vs_free_subjects"
+#				value = {
+#					value = scope:target.societal_value:serfdom_vs_free_subjects
+#					subtract = societal_value:serfdom_vs_free_subjects
+#					multiply = 1
+#					divide = 20
+#				}
+#			}
+#			
+#			add = {
+#				desc = "ESTATE_OPINION_TARGET_ADVANCED"
+#				value = num_of_advances_researched
+#				subtract = scope:target.num_of_advances_researched
+#				multiply = -0.05
+#				max = 5
+#			}
+#		
+#			add = {
+#				desc = "ESTATE_OPINION_TARGET_N_ESTATE_POWER"
+#				value = "scope:target.estate_power(estate_type:notables_estate)"
+#				multiply = 5
+#			}
+#		
+#			add = {
+#				desc = "ESTATE_OPINION_TARGET_DIPLOMATIC_REPUTATION"
+#				value = scope:target.modifier:diplomatic_reputation
+#				multiply = 0.25
+#			}
+#
+#			if = {
+#				limit = {
+#					country_art_quality > scope:target.country_art_quality
+#				}	
+#
+#
+#				add = {
+#					desc = "ESTATE_OPINION_LOWER_ART"
+#					value = -10
+#				}
+#			}
+#
+#			if = {
+#				limit = {
+#					court_language = scope:target.court_language
+#				}
+#				add = {
+#					desc = "ESTATE_OPINION_SAME_COURT_LANGUAGE"
+#					value = 5
+#				}
+#			}
+#
+#			if = {
+#				limit = {
+#					language = scope:target.court_language
+#				}
+#				add = {
+#					desc = "ESTATE_OPINION_COURT_LANGUAGE_IS_OUR_COMMON_LANGUAGE"
+#					value = 5
+#				}
+#			}
+#		
+#			if = {
+#				limit = {
+#					"estate(estate_type:notables_estate)" = {
+#						dominant_culture ?= { this = scope:target.culture }
+#					}
+#				}
+#				add = { desc = "ESTATE_OPINION_SAME_ESTATE_CULTURE" value = 20 }
+#			}
+#			else_if = {
+#				limit = {
+#					"estate(estate_type:notables_estate)" = {
+#						scope:target = { has_accepted_culture = prev.dominant_culture }
+#					}
+#				}
+#				add = { desc = "ESTATE_OPINION_ACCEPTED_ESTATE_CULTURE" value = 10 }
+#			}
+#			else_if = {
+#				limit = {
+#					"estate(estate_type:notables_estate)" = {
+#						scope:target = { has_tolerated_culture = prev.dominant_culture }
+#					}
+#				}
+#				add = { desc = "ESTATE_OPINION_TOLERATED_ESTATE_CULTURE" value = 5 }
+#			}
+#
+#		}
+#	}
+#}
+
+military_estate = {
+	color = rgb { 184 0 0 }
+	tax_per_pop = 0
+	rival = -0.01
+	alliance = 0.01
+
+	characters_have_dynasty = sometimes # new characters always spawn with a dynasty
+	can_generate_mercenary_leaders = no
+	bank = no #can and will loan money
+
+	revolt_court_language = court_language
+	
+	#multiplied with (satisfaction - LOW_SATISFACTION_THRESHOLD)
+	satisfaction = {
+		land_morale_modifier = 0.25
+		army_movement_speed = 0.1
+	}
+	
+	#multiplied with (relative_power - LOW_POWER_THRESHOLD) if > LOW_POWER_THRESHOLD
+	high_power = {
+		army_tradition_decay = -0.005
+		army_tradition_from_battle = 1
+		global_manpower_modifier = 0.5
+		army_reinforce_efficiency = 1
+		army_maintenance_efficiency = -0.5
+		
+		monthly_legitimacy = high_power_estate_government_power_penalty
+		monthly_republican_tradition = high_power_estate_government_power_penalty
+		monthly_devotion = high_power_estate_government_power_penalty
+		monthly_horde_unity = high_power_estate_government_power_penalty
+		monthly_tribal_cohesion = high_power_estate_government_power_penalty
+	}
+	
+	
+	#multiplied with -(relative_power - LOW_POWER_THRESHOLD) if < LOW_POWER_THRESHOLD
+	low_power = {
+		army_maintenance_efficiency = 0.25
+	}
+	
+	opinion = {
+		if = {
+			limit = { country_exists = scope:target }
+			add = {
+				desc = "ESTATE_OPINION_BASE"
+				value = "opinion(scope:target)"
+				multiply = 0.05
+			}
+
+			if = {
+				limit = {
+					scope:target = {
+						has_discriminated_culture = root.culture
+					}
+				}
+				add = {
+					desc = "ESTATE_OPINION_TARGET_DISCRIMINATES_OUR_CULTURE"
+					value = -50
+				}
+			}
+
+			add = {
+				desc = "ESTATE_OPINION_ARMY_TRADITION"
+				value = army_tradition
+				subtract = scope:target.army_tradition
+				multiply = 0.05
+			}
+		
+			add = {
+				desc = "ESTATE_OPINION_POWER_PROJECTION"
+				value = power_projection
+				subtract = scope:target.power_projection
+				multiply = 0.1
+			}
+		
+			add = {
+				desc = "belligerent_vs_conciliatory"
+				value = {
+					value = scope:target.societal_value:belligerent_vs_conciliatory
+					subtract = societal_value:belligerent_vs_conciliatory
+					multiply = -1
+					divide = 20
+				}
+			}
+			
+			add = {
+				desc = "ESTATE_OPINION_TARGET_ADVANCED"
+				value = num_of_advances_researched
+				subtract = scope:target.num_of_advances_researched
+				multiply = -0.05
+				max = 5
+			}
+		
+			add = {
+				desc = "ESTATE_OPINION_TARGET_N_ESTATE_POWER"
+				value = "scope:target.estate_power(estate_type:military_estate)"
+				multiply = 5
+			}
+		
+			add = {
+				desc = "ESTATE_OPINION_TARGET_DIPLOMATIC_REPUTATION"
+				value = scope:target.modifier:diplomatic_reputation
+				multiply = 0.25
+			}
+			
+			if = {
+				limit = {
+					expected_army_size < scope:target.expected_army_size
+				}	
+				add = {
+					desc = "ESTATE_OPINION_HIGHER_MIL_POWER"
+					value = -10
+				}
+			}
+			
+			if = {
+				limit = {
+					court_language = scope:target.court_language
+				}
+				add = {
+					desc = "ESTATE_OPINION_SAME_COURT_LANGUAGE"
+					value = 5
+				}
+			}
+
+			if = {
+				limit = {
+					language = scope:target.court_language
+				}
+				add = {
+					desc = "ESTATE_OPINION_COURT_LANGUAGE_IS_OUR_COMMON_LANGUAGE"
+					value = 5
+				}
+			}
+		
+			if = {
+				limit = {
+					"estate(estate_type:military_estate)" = {
+						dominant_culture ?= { this = scope:target.culture }
+					}
+				}
+				add = { desc = "ESTATE_OPINION_SAME_ESTATE_CULTURE" value = 20 }
+			}
+			else_if = {
+				limit = {
+					"estate(estate_type:military_estate)" = {
+						scope:target = { has_accepted_culture = prev.dominant_culture }
+					}
+				}
+				add = { desc = "ESTATE_OPINION_ACCEPTED_ESTATE_CULTURE" value = 10 }
+			}
+			else_if = {
+				limit = {
+					"estate(estate_type:military_estate)" = {
+						scope:target = { has_tolerated_culture = prev.dominant_culture }
+					}
+				}
+				add = { desc = "ESTATE_OPINION_TOLERATED_ESTATE_CULTURE" value = 5 }
+			}
+
+		}
+	}
+}

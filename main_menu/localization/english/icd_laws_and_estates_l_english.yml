@@ -290,8 +290,6 @@
  icd_ulama_bureaucracy: "Institutionalization of the 'Ulama"
  icd_ulama_bureaucracy_desc: "The extent of our control over the 'ulama is a question to consider. We should seek to understand whether the 'ulama should be composed of autonomous courts, jurists and theologians that are dependent on waqf concessions, or whether they should be integrated into the state as a religious bureaucracy with fixed salaries."
  
- icd_centralized_endowment_institution: "Centralized Ministry of Endowments"
- icd_centralized_endowment_institution_desc: "By creating a bureaucracy that oversees and regulates waqf concessions, we retain a level of control over the granting of said concessions that prevents fraud and excessive grants that would harm our taxation."
  icd_qasimid_waqf_reforms: "Qasimid Waqf Reforms"
  icd_qasimid_waqf_reforms_desc: "The Qasimid dynasty of Yemen was pioneering in being the first to control waqf concessions tightly, and the first to effectively make the concession of a family waqf almost impossible."
  
@@ -302,9 +300,6 @@
  icd_coercive_conversion_disabled_tt: "Disables [forced_conversion|e]"
  icd_culture_conversion_disabled_tt: "Disables Cultural [communal_conversion|e]"
  
- icd_increase_waqf_gain: "Increase [waqf|e] gain"
- icd_reduce_waqf_gain: "Reduce [waqf|e] gain"
- icd_reduce_waqf_gain_massive: "Reduce [waqf|e] gain significantly"
  icd_dhimmi_nobles_yes: "[ShowPopTypeName('nobles')] can be part of the [ShowEstateTypeName('dhimmi_estate')]"
  icd_dhimmi_nobles_yes_frontier: "[ShowPopTypeName('nobles')] can be part of the [ShowEstateTypeName('dhimmi_estate')] in non-Core [locations|e]"
  

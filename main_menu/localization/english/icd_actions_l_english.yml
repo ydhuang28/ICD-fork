@@ -163,12 +163,6 @@
  icd_remove_convert: "Stop Enforcing Religious Conversion"
  icd_remove_convert_desc: "Stops [forced_conversions|e] in chosen [provinces|e]."
  
- 
- icd_waqf_action: "Manage our [waqf_distribution|e] (Current [waqf_distribution|e]: [Player.MakeScope.ScriptValue('icd_waqf_country')])"
- 
- icd_decrease_waqf_twenty: "Increase Waqf by 20"
- icd_audit_waqfs: "Audit Awqaf"
- 
  icd_marry_a_concubine_tt: "Marries a female slave."
  icd_marry_concubine: "Marry through Concubinage"
  icd_marry_concubine_concept: "[marriage|E]"
@@ -221,10 +215,6 @@
  icd_nizari_ecumenics: "Ecumenical Dialogue with other Muslims"
  icd_nizari_ecumenics_desc: "Normalize relations with a particular Shia denomination, improving [ShowReligionName('nizari_religion')]'s opinion of them"
  
- icd_increase_waqf: "Increase [waqf|e] by [Player.MakeScope.ScriptValue('icd_waqf_change')]"
- icd_increase_waqf_event: "Increase [waqf|e] by [Player.MakeScope.ScriptValue('icd_waqf_change')]"
- icd_increase_waqf_half_event: "Increase [waqf|e] by [Player.MakeScope.ScriptValue('icd_waqf_change')] divided by 2"
- icd_decrease_waqf_seventy: "Decrease [waqf|e] by 70"
  icd_mushasha_pops_rally: "Iraqi Shia pops will join the Musha'sha'"
  khuruj_allegiance_changes: "A [province|e] with the most discontent Zaydi pops will join a possible Khuruj rebellion"
  

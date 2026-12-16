@@ -50,4 +50,3 @@ icd_assimilation = {
 	
 	global_pop_assimilation_speed = 0.001
 }
-

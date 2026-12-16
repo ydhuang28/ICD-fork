@@ -114,3 +114,21 @@ icd_religious_conversion = {
 		icd_conversion_events.900
 	}
 }
+
+monthly_country_pulse = {
+	on_actions = {
+		icd_military_estate_payment
+	}
+}
+icd_military_estate_payment = {
+	trigger = {
+		country_has_estate = estate_type:military_estate
+	}
+
+	effect = {
+		add_gold_to_estate = {
+            estate_type = estate_type:military_estate
+            value = icd_military_earning
+        } 
+	}
+}

@@ -1210,3 +1210,183 @@ icd_voluntary_conversion_map = {
 	color_and_names_refresh_counters = { Month }
 	
 }
+
+icd_land_ownership_map = {
+	map_color = {
+		if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_autonomous_community
+				}
+			}
+			value = rgb { 207 186 145 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_commune
+				}
+			}
+			value = hsv360 { 78 44 47 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_autonomous_estate
+				}
+			}
+			value = rgb { 152 194 242 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_landed_estate
+				}
+			}
+			value = hsv360 { 224 59 80 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_colonial_estate
+				}
+			}
+			value = hsv360 { 230 0 36 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_gentry_estate
+				}
+			}
+			value = rgb { 52 235 183 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_private_estate
+				}
+			}
+			value = hsv360 { 40 87 79 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_contracted_notable
+				}
+			}
+			value = rgb { 49 59 86 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_contracted_courtier
+				}
+			}
+			value = rgb { 65 25 110 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_contracted_military
+				}
+			}
+			value = rgb { 184 0 0 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_contracted_tribe
+				}
+			}
+			value = hsv360 { 20 44 47 }
+		}
+		else_if = {
+			limit = {
+				province ?= {
+					has_province_modifier = icd_pastoral_use_right
+				}
+			}
+			value = rgb { 209 75 8 }
+		}
+		else = {
+			value = rgb { 0 0 0 }
+		}
+	}
+
+	tooltip_key = {
+		if = {
+			limit = {
+				has_owner = yes
+			}
+			value = ICD_HEATHEN_TOLERANCE_SHOW
+		}
+	
+	}
+
+	map_markers = {
+		all = no
+	}
+
+	small_map_names = location
+	medium_map_names = country
+	large_map_names = country
+
+	small_tooltip_context = location
+	medium_tooltip_context = location
+	large_tooltip_context = location
+
+	flatmap_behaviour = Always
+	use_fow = no
+
+	category = government
+	index = 0
+
+	gradient_parameters = {
+		zoom_step = @zoom_step_near
+
+		gradient_alpha_inside = 	@data_gradient_alpha_inside
+		gradient_alpha_outside = 	@data_gradient_alpha_outside
+		gradient_width = 			@data_gradient_width
+		gradient_color_mult =		@data_gradient_color_mult
+		edge_width = 				@data_edge_width
+		edge_sharpness = 			@data_edge_sharpness
+		edge_alpha = 				@data_edge_alpha
+		edge_color_mult = 			@data_edge_color_mult
+		before_lighting_blend =		@data_before_lighting_blend
+		after_lighting_blend =		@data_after_lighting_blend
+	}
+	
+	flatmap_gradient_parameters = {
+		zoom_step = @zoom_step_flatmap
+
+		gradient_alpha_inside = 	@flatmap_gradient_alpha_inside
+		gradient_alpha_outside = 	@flatmap_gradient_alpha_outside
+		gradient_width = 			@flatmap_gradient_width
+		gradient_color_mult =		@flatmap_gradient_color_mult
+		edge_width = 				@flatmap_edge_width
+		edge_sharpness = 			@flatmap_edge_sharpness
+		edge_alpha = 				@flatmap_edge_alpha
+		edge_color_mult = 			@flatmap_edge_color_mult
+		before_lighting_blend =		@flatmap_before_lighting_blend
+		after_lighting_blend =		@flatmap_after_lighting_blend
+	}
+	flatmap_gradient_parameters = {
+		zoom_step = @zoom_step_flatmap_far
+
+		gradient_alpha_inside = 	@flatmap_far_gradient_alpha_inside
+		gradient_alpha_outside = 	@flatmap_far_gradient_alpha_outside
+		gradient_width = 			@flatmap_far_gradient_width 
+		gradient_color_mult =		@flatmap_far_gradient_color_mult 
+		edge_width = 				@flatmap_far_edge_width 		
+		edge_sharpness = 			@flatmap_far_edge_sharpness 	
+		edge_alpha = 				@flatmap_far_edge_alpha 	
+		edge_color_mult = 			@flatmap_far_edge_color_mult 
+		before_lighting_blend =		@flatmap_far_before_lighting_blend 
+		after_lighting_blend =		@flatmap_far_after_lighting_blend 
+	}
+	
+	refresh_colors_on_selection_change = yes
+	color_refresh_counters = { Month }
+
+}

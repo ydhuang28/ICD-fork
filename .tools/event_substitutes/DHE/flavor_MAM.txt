@@ -1,0 +1,136 @@
+﻿namespace = flavor_mam
+
+flavor_mam.17 = {
+	type = country_event
+	title = flavor_mam.17.title
+	desc = flavor_mam.17.desc
+	outcome = neutral
+
+	immediate = {
+		random_owned_location = {
+			limit = {
+				OR = {
+					location_rank = location_rank:city
+					location_rank = location_rank:town
+					location_rank = location_rank:rural_settlement
+					location_rank = location_rank:megalopolis
+				}
+			}
+			save_scope_as = target_location
+		}
+		capital = { save_scope_as = target_capital }
+		random_list = {
+			1 = { culture:circassian_culture = { save_scope_as = target_culture } }
+			1 = { culture:abkhazian_culture = { save_scope_as = target_culture } }
+			1 = { culture:georgian_culture = { save_scope_as = target_culture } }
+			1 = { culture:armenian_culture = { save_scope_as = target_culture } }
+			1 = { culture:crimean = { save_scope_as = target_culture } }
+			1 = { culture:halychian_culture = { save_scope_as = target_culture } }
+			1 = { culture:ruthenian = { save_scope_as = target_culture } }
+			1 = { culture:muscovite = { save_scope_as = target_culture } }
+			1 = { culture:novgorodian = { save_scope_as = target_culture } }
+			1 = { culture:turkish_culture = { save_scope_as = target_culture } }
+			1 = { culture:turkoman_culture = { save_scope_as = target_culture } }
+			1 = { culture:turkmen_culture = { save_scope_as = target_culture } }
+			1 = { culture:khorasani_culture = { save_scope_as = target_culture } }
+		}
+
+		save_scope_as = target_country
+		create_character = {
+			adm = {
+				value = { 25 75 }
+				add = {
+					value = root.army_tradition
+					divide = 4
+				}
+			}
+			dip = {
+				value = { 25 75 }
+				add = {
+					value = root.army_tradition
+					divide = 4
+				}
+			}
+			mil = {
+				value = { 25 75 }
+				add = {
+					value = root.army_tradition
+					divide = 4
+				}
+			}
+			save_scope_as = target_character
+			culture = scope:target_culture
+			estate = estate_type:military_estate
+			create_in_limbo = yes
+			add_trait = trait:mamluk
+		}
+		create_character = {
+			adm = {
+				value = { 25 75 }
+				add = {
+					value = root.army_tradition
+					divide = 4
+				}
+			}
+			dip = {
+				value = { 25 75 }
+				add = {
+					value = root.army_tradition
+					divide = 4
+				}
+			}
+			mil = {
+				value = { 25 75 }
+				add = {
+					value = root.army_tradition
+					divide = 4
+				}
+			}
+			save_scope_as = target_character2
+			estate = estate_type:military_estate
+			culture = scope:target_culture
+			create_in_limbo = yes
+			add_trait = trait:mamluk
+		}
+	}
+	option = {
+		name = flavor_mam.17.a
+
+		scope:target_character = {
+			move_country = root
+			change_character_estate = estate_type:military_estate
+			if = {
+				limit  = { has_dynasty = no }
+				custom_tooltip = found_dynasty_target_location_tt
+				hidden_effect = {
+					scope:target_location = {
+						create_dynasty_from_location = random
+						last_dynasty_in_location = { save_scope_as = target_dynasty }
+					}
+					change_dynasty = scope:target_dynasty
+				}
+			}
+		}
+   		kill_character_silently = scope:target_character2
+	}
+
+	option = {
+		name = flavor_mam.17.b
+		scope:target_character2 = {
+			move_country = root
+			change_character_estate = estate_type:military_estate
+			if = {
+				limit  = { has_dynasty = no }
+				custom_tooltip = found_dynasty_target_location_tt
+				hidden_effect = {
+					scope:target_location = {
+						create_dynasty_from_location = random
+						last_dynasty_in_location = { save_scope_as = target_dynasty }
+					}
+					change_dynasty = scope:target_dynasty
+				}
+			}
+		}
+   		kill_character_silently = scope:target_character
+	}
+}

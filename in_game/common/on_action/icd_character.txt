@@ -1,0 +1,85 @@
+﻿
+on_character_created = {
+	
+	on_actions = {
+		icd_character_culture_on_action
+		icd_mamluk_check
+	}
+
+}
+
+icd_character_culture_on_action = {
+	trigger = {
+		always = yes
+	}
+	
+	effect = {
+		icd_character_culture_change = yes
+	}
+
+}
+
+icd_mamluk_check = {
+	trigger = {
+		owner ?= {
+			country_has_estate = estate_type:military_estate
+		}
+		has_trait = trait:mamluk
+	}
+	effect = {
+		change_character_estate = estate_type:military_estate
+	}
+}
+
+on_character_death = {
+
+	on_actions = {
+		icd_caliph_check_abbasid
+		icd_zaydi_khuruj
+	}
+}
+icd_caliph_check_abbasid = {
+	trigger = {
+		scope:target.owner = {
+			has_variable = icd_abbasid_caliph
+			scope:target = var:icd_abbasid_caliph
+		}
+	}
+	
+	effect = {
+		dynasty:icd_abbasid_dynasty = {
+			ordered_character_in_dynasty = {
+				limit = {
+					is_alive = yes
+					is_female = no
+				}
+				order_by = age_in_years
+				scope:target.owner = {
+					remove_variable = icd_abbasid_caliph
+					set_variable = {
+						name = icd_abbasid_caliph
+						value = prev
+					}
+					var:icd_abbasid_caliph = {
+						icd_abbasid_rename = yes
+					}
+				}
+			}
+		}
+	}
+}
+icd_zaydi_khuruj = {
+	trigger = {
+		scope:target.owner ?= {
+			religion ?= religion:zaydi_religion
+		}
+		scope:target = {
+			is_ruler = yes
+		}
+	}
+	effect = {
+		scope:target.owner ?= {
+			trigger_event_silently = icd_muslim_events.27
+		}
+	}
+}

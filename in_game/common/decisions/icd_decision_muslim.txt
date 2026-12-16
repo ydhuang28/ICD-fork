@@ -132,12 +132,6 @@ icd_establish_shia_sufi_order = {
 	option = { ## externalised ###
 		name = icd_establish_shia_sufi_order.b
 		
-		trigger = {
-			NOT = {
-				has_global_variable = icd_expressive_calling_shia_order
-			}
-		}
-		
 		effect = {
 			if = {
 				limit = { NOT = { has_global_variable = icd_expressive_calling_shia_order } }
@@ -164,12 +158,6 @@ icd_establish_shia_sufi_order = {
 	
 	option = { ## civic ###
 		name = icd_establish_shia_sufi_order.c
-		
-		trigger = {
-			NOT = {
-				has_global_variable = icd_civic_calling_shia_order
-			}
-		}
 		
 		effect = {
 			if = {
@@ -198,11 +186,6 @@ icd_establish_shia_sufi_order = {
 	option = { ## mortifying ###
 		name = icd_establish_shia_sufi_order.d
 		
-		trigger = {
-			NOT = {
-				has_global_variable = icd_mortifying_calling_shia_order
-			}
-		}
 		
 		effect = {
 			if = {
@@ -622,13 +605,6 @@ icd_zaydi_reform = {
 				limit = { NOT = { has_variable = icd_zaydi_reform_one } }
 				set_variable = icd_zaydi_reform_one
 				custom_tooltip = icd_lower_khuruj
-				custom_tooltip = {
-					text = icd_decrease_waqf_five
-					change_variable = {
-						name = icd_waqf_base_var
-						subtract = 5
-					}
-				}
 				add_political_influence = 25
 			}
 			if = {
@@ -637,13 +613,6 @@ icd_zaydi_reform = {
 				}
 				set_variable = icd_zaydi_reform_two
 				custom_tooltip = icd_lower_khuruj
-				custom_tooltip = {
-					text = icd_decrease_waqf_five
-					change_variable = {
-						name = icd_waqf_base_var
-						subtract = 5
-					}
-				}
 				add_political_influence = 25
 			}
 			if = {
@@ -652,29 +621,15 @@ icd_zaydi_reform = {
 				}
 				set_variable = icd_zaydi_reform_three
 				custom_tooltip = icd_lower_khuruj
-				custom_tooltip = {
-					text = icd_decrease_waqf_five
-					change_variable = {
-						name = icd_waqf_base_var
-						subtract = 5
-					}
-				}
 				add_political_influence = 25
 			}
 			if = {
 				limit = { has_variable = icd_zaydi_reform_three }
 				custom_tooltip = icd_stop_khuruj
 				set_variable = icd_zaydi_reform_four
-				custom_tooltip = {
-					text = icd_decrease_waqf_five
-					change_variable = {
-						name = icd_waqf_base_var
-						subtract = 5
-					}
-					remove_variable = icd_zaydi_reform_one
-					remove_variable = icd_zaydi_reform_two
-					remove_variable = icd_zaydi_reform_three
-				}
+				remove_variable = icd_zaydi_reform_one
+				remove_variable = icd_zaydi_reform_two
+				remove_variable = icd_zaydi_reform_three
 				add_political_influence = 25
 			}
 		}

@@ -1,0 +1,190 @@
+﻿
+REPLACE:peasants_estate = {
+	type = country
+
+	###ICD###
+
+	text = {
+		localization_key = icd_peasants_estate_arabic
+		trigger = {
+			court_language = language:arabic_language
+		}
+	}
+
+	######icd end##
+
+	text = {
+		localization_key = peasants_estate_greek
+		trigger = {
+			OR = {
+				court_language = language:greek_language
+				culture.language = language:greek_language
+			}
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_buccaneers
+		trigger = {
+			has_reform = government_reform:pirate_brethren_reform
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_yeomanry
+		trigger = {
+			has_estate_privilege = estate_privilege:peasants_yeomanry
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_commons
+		trigger = {
+			OR = {
+				culture = culture:english
+				culture = culture:anglo_irish
+			}
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_bondestandet
+		trigger = {
+			culture = culture:swedish
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_gebbar
+		trigger = {
+			court_language = language:ethiopic_language
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_macehualtin
+		trigger = {
+			court_language = language:nahuatl_language
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_sebri
+		trigger = {
+			court_language = language:serbo_croatian_language
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_selyani
+		trigger = {
+			court_language = language:bulgarian_language
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_sleherniki
+		trigger = {
+			court_language = culture:slovene.language
+		}
+	}
+	
+	text = {
+		localization_key = peasants_estate_sangmin
+		trigger = {
+			court_language = language:korean_language
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_sudra
+		trigger = {
+			religion.group = religion_group:dharmic
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_noumin
+		trigger = {
+			culture.language = language:japanese_language
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_prostoliud
+		trigger = {
+			culture.dialect = dialect:ukrainian_dialect
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_tay_nuu
+		trigger = {
+			OR = {
+				court_language = language:eastern_otomanguean_language
+				court_language = language:otopamean_language
+			}
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_krestyanstvo
+		trigger = {
+			culture = { has_culture_group = culture_group:russian_group }
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_petit_peuple
+		trigger = {
+			culture.language = language:french_language
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_comun
+		trigger = {
+			culture.language = language:spanish_language
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_chlopstwo
+		trigger = {
+			OR = {
+				culture = culture:greater_polish
+				culture = culture:lesser_polish
+				culture = culture:mazovian
+				AND = {
+					overlord ?= {
+						OR = {
+							culture = culture:greater_polish
+							culture = culture:lesser_polish
+							culture = culture:mazovian
+						}
+					}
+				}
+			}
+		}
+	}
+
+	text = {
+		localization_key = peasants_estate_valstieciai
+		trigger = {
+			culture = { has_culture_group = culture_group:lithuanian_group }
+		}
+	}
+	
+	text = {
+		localization_key = peasants_estate_boeren
+		trigger = {
+			culture.dialect = dialect:dutch_dialect
+		}
+	}
+	
+	text = {
+		localization_key = peasants_estate
+		fallback = yes
+	}
+}
+

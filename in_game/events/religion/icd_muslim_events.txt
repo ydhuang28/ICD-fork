@@ -1,129 +1,5 @@
 ﻿namespace = icd_muslim_events
 
-icd_muslim_events.2000 = { ##reform waqf##
-	type = country_event
-	title = icd_muslim_events.2000.title
-	desc = icd_muslim_events.2000.desc
-	outcome = neutral
-	illustration_tags = {
-        10 = regular
-		10 = exterior
-    }
-	
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
-	}
-	
-	#option = { ##audit waqfs##
-		#name = icd_muslim_events.2000.a	
-		
-		#custom_tooltip = {
-		#	text = icd_decrease_waqf_fifteen
-		#	change_variable = {
-		#		name = icd_waqf_base_var
-		#		subtract = 15
-		#	}
-		#}
-		
-		#trigger = {
-		#	NOT = {
-		#		has_cooldown = icd_waqf_cooldown
-		#	}
-		#	political_influence >= 50
-		#}
-		#add_cooldown = {
-		#	type = icd_waqf_cooldown
-		#	years = 10
-		#}
-		
-		#add_political_influence = -50
-		
-		#ai_will_select = {
-		#	value = 100
-		#}
-	#}
-	option = { ##give away waqfs##
-		name = icd_muslim_events.2000.b	
-		
-		custom_tooltip = {
-			text = icd_increase_waqf_event
-			if = {
-				limit = { has_variable = icd_waqf_base_var 
-					var:icd_waqf_base_var < 100
-				}
-				change_variable = {
-					name = icd_waqf_base_var
-					add = {
-						value = root.icd_waqf_change
-						min = 0
-					}
-				}
-			}
-			if = {
-				limit = { NOT = { has_variable = icd_waqf_base_var } }
-				set_variable = {
-					name = icd_waqf_base_var
-					value = {
-						value = root.icd_waqf_change
-						min = 0
-					}
-				}
-			}
-		}
-		
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
-		
-		ai_will_select = {
-			value = -50
-		}
-	}
-	option = { ##mass takeover of waqfs - drastic consequences##
-		name = icd_muslim_events.2000.c
-		
-		add_cooldown = {
-			type = icd_waqf_cooldown
-			years = 10
-		}
-		trigger = {
-			NOT = {
-				has_cooldown = icd_waqf_cooldown
-			}
-		}
-		
-		custom_tooltip = {
-			text = icd_decrease_waqf_seventy
-			change_variable = {
-				name = icd_waqf_base_var
-				subtract = 70
-			}
-		}
-		
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_radical_penalty }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_radical_penalty }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_radical_penalty }
-		
-		add_stability = -100
-		add_legitimacy = -50
-		
-		ai_will_select = {
-			if = {
-				limit = {
-					var:icd_waqf_base_var > 80
-				}
-				value = 400
-			}
-			else = {
-				value = -50
-			}
-		}
-	}
-
-	option = { ##nevermind##
-		name = icd_muslim_events.2000.d
-	}
-}
-
 icd_muslim_events.1 = {
 	type = country_event
 	title = icd_muslim_events.1.title
@@ -382,7 +258,6 @@ icd_muslim_events.5 = {  ##waqf 1 - unsuitable mustawalli#
 	outcome = neutral
 	trigger = {
 		religion.group = religion_group:muslim
-		has_variable = icd_waqf_base_var
 	}
 
 	illustration_tags = {
@@ -409,13 +284,7 @@ icd_muslim_events.5 = {  ##waqf 1 - unsuitable mustawalli#
 	option = { ##use this as an excuse to declare the waqf is invalid##
 		name = icd_muslim_events.5.c
 		
-		custom_tooltip = {
-			text = icd_decrease_waqf_five
-			change_variable = {
-				name = icd_waqf_base_var
-				subtract = 5
-			}
-		}
+		change_gold_effect = { scale = 2 }
 	}
 }
 
@@ -426,7 +295,6 @@ icd_muslim_events.6 = {  ##waqf 2 - illicit but positive waqf has been declared#
 	outcome = neutral
 	trigger = {
 		religion.group = religion_group:muslim
-		has_variable = icd_waqf_base_var
 		has_advance = hospital_advance
 	}
 
@@ -462,13 +330,7 @@ icd_muslim_events.6 = {  ##waqf 2 - illicit but positive waqf has been declared#
 	option = { ##use this as an excuse to declare the waqf is invalid##
 		name = icd_muslim_events.5.c
 		
-		custom_tooltip = {
-			text = icd_decrease_waqf_five
-			change_variable = {
-				name = icd_waqf_base_var
-				subtract = 5
-			}
-		}
+		change_gold_effect = { scale = 2 }
 	}
 }
 
@@ -479,7 +341,6 @@ icd_muslim_events.7 = {  ##waqf 3 - missing evidence#
 	outcome = neutral
 	trigger = {
 		religion.group = religion_group:muslim
-		has_variable = icd_waqf_base_var
 	}
 
 	illustration_tags = {
@@ -494,13 +355,7 @@ icd_muslim_events.7 = {  ##waqf 3 - missing evidence#
 	option = { ##use this as an excuse##
 		name = icd_muslim_events.7.a
 		
-		custom_tooltip = {
-			text = icd_decrease_waqf_five
-			change_variable = {
-				name = icd_waqf_base_var
-				subtract = 5
-			}
-		}
+		change_gold_effect = { scale = 4 }
 		
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
@@ -519,7 +374,6 @@ icd_muslim_events.8 = {  ##harem's waqf wave of distribution#
 	outcome = neutral
 	trigger = {
 		religion.group = religion_group:muslim
-		has_variable = icd_waqf_base_var
 		has_ruler = yes
 		ruler ?= {
 			is_married = yes
@@ -550,33 +404,7 @@ icd_muslim_events.8 = {  ##harem's waqf wave of distribution#
 	option = { ##let her continue spending##
 		name = icd_muslim_events.8.b
 		
-		custom_tooltip = {
-			text = icd_increase_waqf_half_event
-			if = {
-				limit = { has_variable = icd_waqf_base_var 
-					var:icd_waqf_base_var < 100
-				}
-				change_variable = {
-					name = icd_waqf_base_var
-					add = {
-						value = root.icd_waqf_change
-						multiply = 0.5
-						min = 0
-					}
-				}
-			}
-			if = {
-				limit = { NOT = { has_variable = icd_waqf_base_var } }
-				set_variable = {
-					name = icd_waqf_base_var
-					value = {
-						value = root.icd_waqf_change
-						multiply = 0.5
-						min = 0
-					}
-				}
-			}
-		}
+		change_gold_effect = { scale = -2 }
 		
 		random_owned_location = {
 			change_development = development_mild_bonus
@@ -594,7 +422,6 @@ icd_muslim_events.9 = {  ##kitchens for the poor in capital#
 	outcome = neutral
 	trigger = {
 		religion.group = religion_group:muslim
-		has_variable = icd_waqf_base_var
 		has_ruler = yes
 	}
 
@@ -622,31 +449,7 @@ icd_muslim_events.9 = {  ##kitchens for the poor in capital#
 			change_prosperity = prosperity_mild_bonus
 		}
 		
-		custom_tooltip = {
-			text = icd_increase_waqf_event
-			if = {
-				limit = { has_variable = icd_waqf_base_var 
-					var:icd_waqf_base_var < 100
-				}
-				change_variable = {
-					name = icd_waqf_base_var
-					add = {
-						value = root.icd_waqf_change
-						min = 0
-					}
-				}
-			}
-			if = {
-				limit = { NOT = { has_variable = icd_waqf_base_var } }
-				set_variable = {
-					name = icd_waqf_base_var
-					value = {
-						value = root.icd_waqf_change
-						min = 0
-					}
-				}
-			}
-		}
+		change_gold_effect = { scale = -5 }
 	}
 	
 	option = { ##do nothing##
@@ -765,7 +568,6 @@ icd_muslim_events.12 = {  ##a sufi order waqf#
 	outcome = neutral
 	trigger = {
 		religion.group = religion_group:muslim
-		has_variable = icd_waqf_base_var
 		any_religious_order_in_country = { count > 0 }
 	}
 
@@ -793,33 +595,7 @@ icd_muslim_events.12 = {  ##a sufi order waqf#
 		scope:target_order = {
 			change_religious_order_zeal = religious_order_moderate_bonus
 		}
-		custom_tooltip = {
-			text = icd_increase_waqf_half_event
-			if = {
-				limit = { has_variable = icd_waqf_base_var 
-					var:icd_waqf_base_var < 100
-				}
-				change_variable = {
-					name = icd_waqf_base_var
-					add = {
-						value = root.icd_waqf_change
-						multiply = 0.5
-						min = 0
-					}
-				}
-			}
-			if = {
-				limit = { NOT = { has_variable = icd_waqf_base_var } }
-				set_variable = {
-					name = icd_waqf_base_var
-					value = {
-						value = root.icd_waqf_change
-						multiply = 0.5
-						min = 0
-					}
-				}
-			}
-		}
+		change_gold_effect = { scale = -4 }
 	}
 	
 	option = { ##dont##
@@ -835,7 +611,6 @@ icd_muslim_events.13 = {  ##spread of rural sufism#
 	outcome = neutral
 	trigger = {
 		religion.group = religion_group:muslim
-		has_variable = icd_waqf_base_var
 		any_religious_order_in_country = { count > 0 }
 	}
 
@@ -885,7 +660,6 @@ icd_muslim_events.14 = {  ##pensions to sufi masters#
 	outcome = neutral
 	trigger = {
 		religion.group = religion_group:muslim
-		has_variable = icd_waqf_base_var
 		any_religious_order_in_country = { count > 0 }
 	}
 
@@ -911,37 +685,6 @@ icd_muslim_events.14 = {  ##pensions to sufi masters#
 			mode = add_and_extend
 		}
 		
-	}
-	option = { ##grant them more waqf instead##
-		name = icd_muslim_events.14.a
-		
-		custom_tooltip = {
-			text = icd_increase_waqf_half_event
-			if = {
-				limit = { has_variable = icd_waqf_base_var 
-					var:icd_waqf_base_var < 100
-				}
-				change_variable = {
-					name = icd_waqf_base_var
-					add = {
-						value = root.icd_waqf_change
-						multiply = 0.5
-						min = 0
-					}
-				}
-			}
-			if = {
-				limit = { NOT = { has_variable = icd_waqf_base_var } }
-				set_variable = {
-					name = icd_waqf_base_var
-					value = {
-						value = root.icd_waqf_change
-						multiply = 0.5
-						min = 0
-					}
-				}
-			}
-		}
 	}
 	
 	option = { ##they can sort themselves out##

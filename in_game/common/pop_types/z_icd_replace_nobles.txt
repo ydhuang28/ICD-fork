@@ -1,0 +1,40 @@
+﻿
+REPLACE:nobles = {
+	color = pop_nobles
+	power_per_pop = 25
+
+	editor = 0.05
+	
+	assimilation_conversion_factor = 0.05
+
+	pop_food_consumption = 20.0
+
+	city_graphics = 1.0
+	grow = yes
+	
+	
+	dhimmi_estate = { is_dhimmi = yes }
+	military_estate = { icd_noble_is_military = yes }
+	tribes_estate = { 
+		OR = { 
+			is_gaelic_clans = yes 
+			icd_noble_is_tribe = yes
+		}
+	}
+	cossacks_estate = { is_cossacks = yes }
+	nobles_estate = {}
+	
+	
+	promotion_factor = 0.1
+	
+	upper = yes
+	has_cap = yes
+	
+	literacy_impact = {
+		local_cultural_tradition = 0.2
+		local_monthly_control = 0.01
+	}
+
+	#ai_local_pop_cap_desire = { value = 0 } #root = location
+
+}

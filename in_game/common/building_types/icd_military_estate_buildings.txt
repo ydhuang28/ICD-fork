@@ -1,0 +1,259 @@
+﻿
+veteran_villa = {
+	icon = noble_villa
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_stackable_level
+	pop_type = soldiers
+	
+	category = estate_category
+	
+	employment_size = estate_burgher_employment	
+	
+	rural_settlement = yes
+	town = no
+	city = no
+	
+	country_potential = {
+	}
+	
+	estate = military_estate
+	
+	build_time = estate_build_time
+
+	destroyable_building = yes
+	
+	possible_production_methods = {
+		estate_building_input
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_military_estate_power = 0.33
+	}
+}
+
+private_barracks = {
+	icon = burgher_mansion
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_stackable_level
+	
+	pop_type = soldiers
+	
+	category = estate_category
+	
+	employment_size = estate_burgher_employment
+
+	
+	rural_settlement = yes
+	town = no
+	city = no
+	
+
+	estate = military_estate
+	
+	build_time = estate_build_time
+	
+	possible_production_methods = {
+		estate_building_input
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_military_estate_power = 0.2
+	}
+}
+
+military_sponsored_temple = {
+	icon = nobled_sponsored_temple
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+	
+	employment_size = estate_burgher_employment
+	
+	category = estate_category
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = estate_build_time
+
+	graphical_tags = { small_religious }
+
+	
+	estate = military_estate
+	
+	
+	possible_production_methods = {
+		estate_building_input
+	}
+
+
+	
+	construction_demand = estate_construct_building
+	
+
+	
+	modifier = {
+		local_military_estate_power = 0.5
+		local_unrest = -0.025
+	}
+}
+
+officers_tomb = {
+	icon = local_shrine
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+	
+	employment_size = tiny_estate_noble_employment
+	
+	category = estate_category
+	
+	rural_settlement = yes
+	town = yes
+	city = no
+
+	build_time = estate_build_time
+	
+	country_potential = {
+		religion.group = religion_group:muslim
+	}
+
+	graphical_tags = { small_religious }
+	
+	estate = military_estate
+	
+	possible_production_methods = {
+		estate_building_input
+	}
+	
+	construction_demand = estate_construct_building
+		
+	country_potential = {
+	}
+	
+	modifier = {
+		local_military_estate_power = 0.1
+		local_pop_conversion_speed_modifier = 0.05
+	}
+}
+
+descendants_school = {
+	icon = local_schools
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = soldiers
+	
+	employment_size = estate_burgher_employment
+	
+	category = estate_category
+	
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+
+	build_time = estate_build_time
+	graphical_tags = { small_religious }
+	
+
+	
+	estate = military_estate	
+	
+	possible_production_methods = {
+		estate_building_input
+	}
+	
+	construction_demand = estate_construct_building
+		
+	country_potential = {
+		modifier:allow_clerical_archives = yes
+	}
+	
+	modifier = {
+		local_military_estate_power = 0.5
+		local_soldiers_max_literacy = 1
+	}
+}
+
+soldiers_markets = {
+	icon = local_markets
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = soldiers
+	
+	employment_size = estate_burgher_employment
+	
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	category = estate_category
+	
+	build_time = estate_build_time
+	
+	estate = military_estate
+	
+	country_potential = {
+		has_estate_privilege = estate_privilege:icd_trade_permits
+	}
+	
+	possible_production_methods = {
+		estate_building_input
+	}
+
+	construction_demand = estate_construct_building
+	
+	modifier = {
+		local_military_estate_power = 0.5
+		local_merchant_power = 0.05
+		local_market_access = 0.01
+	}
+}
+
+
+military_sponsored_infrastructure = {
+	icon = festival_grounds
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = soldiers
+	
+	employment_size = tiny_estate_noble_employment
+	
+	category = estate_category
+	
+	town = no
+	city = yes
+	megalopolis = yes
+	
+	build_time = estate_build_time
+	
+	estate = military_estate
+
+	country_potential = {
+	}
+	
+	possible_production_methods = {
+		estate_building_input
+	}
+	
+	construction_demand = estate_construct_building
+	
+	modifier = {
+		local_military_estate_power = 0.5		#100% higher here.
+		local_monthly_development_modifier = 0.1
+	}
+}

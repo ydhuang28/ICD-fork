@@ -1,0 +1,27 @@
+﻿
+icd_military_earning = {
+	every_pop = {
+		limit = { pop_type = pop_type:soldiers }
+		add = {
+			value = 1
+			multiply = pop_size
+			add = {
+				value = 1
+				multiply = root.army_maintenance_efficiency
+			}
+			multiply = army_maintenance
+		}
+	}
+	every_unit = {
+		every_sub_unit = {
+			add = {
+				value = 1
+				add = {
+					value = 1
+					multiply = root.army_maintenance_efficiency
+				}
+				multiply = army_maintenance
+			}
+		}
+	}
+}

@@ -1,0 +1,75 @@
+﻿
+
+icd_noble_is_military = {
+	AND = {
+		owner ?= {
+			has_reform = government_reform:mamluk_government
+		}
+		location ?= {
+			NOT = { dominant_culture ?= { has_culture_group = culture_group:turkic_group } }
+			NOT = { dominant_culture ?= culture:circassian_culture }
+		}
+		OR = {
+			culture = { has_culture_group = culture_group:turkic_group }
+			culture = culture:circassian_culture
+		}
+	}
+}
+
+icd_has_military = {
+	OR = {
+		AND = {
+			current_year = 1337
+			OR = {
+				location.area = area:lower_egypt_area
+				location.area = area:upper_egypt_area
+			}
+		}
+		AND = {
+			owner ?= { 
+				OR = {
+					has_reform = government_reform:mamluk_government
+					has_reform = government_reform:indian_sultanate_reform
+					has_policy = ghilman_slavery
+				}
+			}
+			OR = {
+				culture = { has_culture_group = culture_group:turkic_group }
+				culture = { has_culture_group = culture_group:caucasian_group }
+				culture = { has_culture_group = culture_group:mongolian_group }
+				AND = {
+					NOT = { culture = { has_shared_culture_group = prev.location.dominant_culture } }
+					NOT = { culture = { has_shared_culture_group = prev.owner.dominant_culture } }
+				}
+			}
+		}
+		owner ?= { has_policy = military_lineages }
+		owner ?= { has_policy = weisuo_households }
+		owner ?= { has_policy = devshirme_system_policy }
+		owner ?= { has_policy = janissary_maintenance_policy }
+		owner ?= { has_policy = mch_manchu_banners }
+		owner ?= { has_policy = streltsy_stratum }
+		owner ?= { has_policy = byz_varangian_guard_policy }
+		owner ?= { has_policy = byz_tagmata_policy_upgraded }
+	}
+}
+icd_noble_is_tribe = {
+	owner ?= {
+		NOT = {
+			government_type ?= government_type:steppe_horde
+			government_type ?= government_type:tribe
+		}
+	}
+	location ?= {
+		location_rank = location_rank:rural_settlement
+		any_pop = {
+			OR = {
+				culture = { has_culture_group = culture_group:mongolian_group }
+				culture = { has_culture_group = culture_group:turkic_group }
+			}
+			pop_type = pop_type:tribesmen
+		}
+	}
+	culture = { has_culture_group = culture_group:mongolian_group }
+	culture = { has_culture_group = culture_group:turkic_group }
+}

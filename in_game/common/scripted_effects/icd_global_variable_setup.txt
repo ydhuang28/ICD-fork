@@ -24,11 +24,4 @@ icd_global_variable_setup = {
 			value = this.culture
 		}
 	}
-	every_country = {
-		limit = { religion.group = religion_group:muslim }
-		set_variable = {
-			name = icd_waqf_base_var
-			value = 10
-		}
-	}
 }

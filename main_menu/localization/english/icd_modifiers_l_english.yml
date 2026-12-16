@@ -214,7 +214,6 @@
  STATIC_MODIFIER_NAME_icd_khuruj_modifier: "Khuruj"
  STATIC_MODIFIER_NAME_icd_religious_rebel_recent: "Recent Religious Rebellion"
  
- AUTO_MODIFIER_NAME_icd_waqf_impact: "Impact of our [waqf_distribution|e]"
  select_character: "Select [character|e]"
  choose_religious_order_unit: "Choose army unit"
  

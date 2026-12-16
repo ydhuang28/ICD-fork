@@ -1,0 +1,277 @@
+﻿
+REPLACE:clergy_estate = {
+	type = country
+
+	text = {
+		localization_key = clergy_estate_greek
+		trigger = {
+			OR = {
+				court_language = language:greek_language
+				culture.language = language:greek_language
+			}
+		}
+	}
+	
+	text = {
+		localization_key = clergy_estate_tohunga
+		trigger = {
+			culture.language = language:maori_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_maori
+		trigger = {
+			culture = culture:maori_culture
+			religion = religion:tapu_religion
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_dukhovenstvo
+		trigger = {
+			religion = religion:orthodox
+			culture.language = language:east_slavic_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_holy_order
+		trigger = {
+			has_reform = government_reform:military_order_reform
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_klir
+		trigger = {
+			religion = religion:orthodox
+			OR = {
+				culture.language = language:ruthenian_language
+				culture = { has_culture_group = culture_group:slavic_group }
+			}
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_pastors
+		trigger = {
+			is_protestant = yes
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_ulama
+		trigger = {
+			religion.group = religion_group:muslim
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_brahmin
+		trigger = {
+			religion = religion:hindu
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_granthis
+		trigger = {
+			religion = religion:sikhism
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_chaplains
+		trigger = {
+			has_reform = government_reform:pirate_brethren_reform
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_prelates
+		trigger = {
+			culture = culture:scottish
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_clerge
+		trigger = {
+			culture.language = language:french_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_clerecia
+		trigger = {
+			court_language = language:spanish_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_kahenat
+		trigger = {
+			court_language = language:ethiopic_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_teopixque
+		trigger = {
+			court_language = language:nahuatl_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_kler
+		trigger = {
+			religion = religion:catholic
+			OR = {
+				culture.language = language:ruthenian_language
+				culture = { has_culture_group = culture_group:slavic_group }
+			}
+		}
+	}
+	
+	text = {
+		localization_key = clergy_estate_kleriki
+		trigger = {
+			court_language = culture:slovene.language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_prest
+		trigger = {
+			culture = culture:swedish
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_bateren
+		trigger = {
+			culture.language = language:japanese_language
+			religion.group = religion_group:christian
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_souryo
+		trigger = {
+			culture.language = language:japanese_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_kaminchu
+		trigger = {
+			culture.language = language:ryukyu_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_shona
+		trigger = {
+			culture = culture:shona_culture
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_duchowienstwo
+		trigger = {
+			OR = {
+				culture = culture:greater_polish
+				culture = culture:lesser_polish
+				culture = culture:mazovian
+				AND = {
+					overlord ?= {
+						OR = {
+							culture = culture:greater_polish
+							culture = culture:lesser_polish
+							culture = culture:mazovian
+						}
+					}
+				}
+			}
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_dvasininkai
+		trigger = {
+			culture = { has_culture_group = culture_group:lithuanian_group }
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_geestelijken
+		trigger = {
+			culture.dialect = dialect:dutch_dialect
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate_ah_kinoob
+		trigger = {
+			court_language = language:maya_language
+		}
+	}
+
+	text = {
+		localization_key = clergy_estate
+		fallback = yes
+	}
+}
+
+tribes_estate = {
+	type = country
+
+	text = {
+		localization_key = tribes_estate_gaelic
+		trigger = {			
+			any_primary_or_accepted_culture = {
+				has_culture_group = culture_group:celtic_group
+			}
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate_qizilbash
+		trigger = {
+			OR = {
+				culture.language = language:persian_language
+				court_language = language:persian_language
+			}
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate_barbaroi
+		trigger = {
+			OR = {
+				court_language = language:greek_language
+				culture.language = language:greek_language
+			}
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate_plemena
+		trigger = {			
+			culture.dialect = dialect:ukrainian_dialect
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate_chibaloob
+		trigger = {
+			court_language = language:maya_language
+		}
+	}
+
+	text = {
+		localization_key = tribes_estate
+		fallback = yes
+	}
+}

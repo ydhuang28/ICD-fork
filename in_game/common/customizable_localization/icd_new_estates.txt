@@ -1,0 +1,31 @@
+﻿notables_estate = {
+	type = country
+
+	text = {
+		localization_key = notables_estate
+		fallback = yes
+	}
+}
+military_estate = {
+	type = country
+	
+	text = {
+		localization_key = icd_military_estate_mamluk
+		trigger = {
+			has_reform = government_reform:mamluk_government
+		}
+	}
+
+	text = {
+		localization_key = military_estate
+		fallback = yes
+	}
+}
+household_estate = {
+	type = country
+
+	text = {
+		localization_key = household_estate
+		fallback = yes
+	}
+}

@@ -5,7 +5,7 @@ icd_consultation = {
 		religion.group = religion_group:muslim
 	}
 	modifier = {
-		has_a_parliamentary_system = yes
+		has_a_parliamentary_system = no
 		clergy_estate_can_participate_in_parliament = yes
 		clergy_estate_agenda_impact = 0.1
 	}

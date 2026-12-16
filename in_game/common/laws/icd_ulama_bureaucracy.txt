@@ -63,7 +63,6 @@
 			clergy_estate_power_from_cabinet = 0.25
 			country_cabinet_efficiency = 0.1
 			clergy_estate_max_tax = -0.33
-			pure_tooltip_entry = icd_reduce_waqf_gain
 		}
 		years = 2
 	}
@@ -80,7 +79,6 @@
 			clergy_estate_max_tax = -2.0
 			global_crown_estate_power = 0.1
 			maintain_bureaucracy_price_cost_modifier = -0.05
-			pure_tooltip_entry = icd_reduce_waqf_gain
 		}
 		years = 2
 	}

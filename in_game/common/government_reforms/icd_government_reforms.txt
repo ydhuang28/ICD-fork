@@ -1,25 +1,5 @@
 ﻿
-icd_centralized_endowment_institution = {
-	icon = public_welfare_act
-	potential = {
-		religion.group = religion_group:muslim
-	}
-	allow = {
-		OR = {
-			societal_value:centralization_vs_decentralization < -90
-			societal_value:traditionalist_vs_innovative > 90
-			societal_value:individualism_vs_communalism < -90
-		}
-	}
 
-	country_modifier = {
-		global_crown_estate_power = 0.05
-		government_size = 1
-		pure_tooltip_entry = icd_reduce_waqf_gain
-	}
-
-	years = 4
-}
 icd_qasimid_waqf_reforms = {
 	icon = timurid_diwan_reform
 	age = age_3_discovery
@@ -31,9 +11,8 @@ icd_qasimid_waqf_reforms = {
 	}
 
 	country_modifier = {
-		tax_income_efficiency = small_tax_income_efficiency_bonus
+		tax_income_efficiency = medium_tax_income_efficiency_bonus
 		government_size = 1
-		pure_tooltip_entry = icd_reduce_waqf_gain_massive
 	}
 
 	years = 4
