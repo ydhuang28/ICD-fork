@@ -120,6 +120,9 @@ icd_reapply_promoting.1 = {
 							}
 						}
 					}
+					NOT = {
+						has_variable = no_reapplying_promotion
+					}
 				}
 				set_variable = {
 					name = promoting_culture

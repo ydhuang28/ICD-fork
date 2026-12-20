@@ -95,126 +95,132 @@ icd_new_cultures.1 = { ####RUSSIAN###
 		historical_option = yes
 		custom_tooltip = icd_new_cultures.1.a.tt
 		
-		every_country = {
-			limit = {
-				any_pop = {
-					culture = { has_culture_group = culture_group:russian_group }
-				}
-				NOT = { has_or_had_tag = RUS }
-				NOT = { is_subject_or_below_of = c:RUS }
-			}
-			every_owned_location = {
+		custom_tooltip = {
+			text = icd_create_new_culture_tt
+			every_country = {
 				limit = {
-					culture_group_percentage = {
-						culture_group =  culture_group:russian_group
-						value > 0
+					any_pop = {
+						culture = { has_culture_group = culture_group:russian_group }
 					}
-					NOT = {
-						dominant_culture ?= root.culture
-					}
+					NOT = { has_or_had_tag = RUS }
+					NOT = { is_subject_or_below_of = c:RUS }
 				}
-				add_location_modifier = {
-					modifier = russian_culture_movement_momentum_waning_locally
-					size = 1
-					mode = add_and_extend
-					years = 15
-				}
-			}
-		}
-		
-		every_pop = {
-			limit = {
-				culture = { 
-					has_culture_group = culture_group:russian_group
-					is_primary_in = root
-				}
-			}
-			split_pop = {
-				culture = culture:russian_culture_formed
-				fraction = 0.51
-			}
-		}
-		
-		capital = {			
-				spawn_movement = {
-					movement_definition = movement_definition:russian_culture_movement
-					supporters = {
-						value = population
-						multiply = 0.1
-				}
-			}
-		}
-		
-		every_subject_or_below = {
-			if = {
-				limit = {
-					culture = { 
-						has_culture_group = culture_group:russian_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
+				every_owned_location = {
+					limit = {
+						culture_group_percentage = {
+							culture_group =  culture_group:russian_group
+							value > 0
+						}
+						NOT = {
+							dominant_culture ?= root.culture
 						}
 					}
+					add_location_modifier = {
+						modifier = russian_culture_movement_momentum_waning_locally
+						size = 1
+						mode = add_and_extend
+						years = 15
+					}
 				}
-				change_culture = culture:russian_culture_formed
 			}
-			every_character = {
+		}
+		
+		hidden_effect = {
+				every_pop = {
 					limit = {
-						culture = {
+						culture = { 
+							has_culture_group = culture_group:russian_group
+							is_primary_in = root
+						}
+					}
+					split_pop = {
+						culture = culture:russian_culture_formed
+						fraction = 0.51
+					}
+				}
+			
+			
+			capital = {			
+					spawn_movement = {
+						movement_definition = movement_definition:russian_culture_movement
+						supporters = {
+							value = population
+							multiply = 0.1
+					}
+				}
+			}
+			
+			every_subject_or_below = {
+				if = {
+					limit = {
+						culture = { 
 							has_culture_group = culture_group:russian_group
 							OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
 						}
+					}
+					change_culture = culture:russian_culture_formed
+				}
+				every_character = {
+						limit = {
+							culture = {
+								has_culture_group = culture_group:russian_group
+								OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
+						}
+					}
+					change_character_culture = culture:russian_culture_formed
+					}
+			}
+			
+			every_character = {
+				limit = {
+					culture = {
+						has_culture_group = culture_group:russian_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
 					}
 				}
 				change_character_culture = culture:russian_culture_formed
-				}
-		}
-		
-		every_character = {
-			limit = {
-				culture = {
-					has_culture_group = culture_group:russian_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
-						}
-				}
 			}
-			change_character_culture = culture:russian_culture_formed
-		}
-		
-		ruler = {
-			if = {
-			limit = {
-				culture = {
-					has_culture_group = culture_group:russian_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
+			
+			ruler = {
+				if = {
+				limit = {
+					culture = {
+						has_culture_group = culture_group:russian_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
 						}
 					}
+				change_character_culture = culture:russian_culture_formed
+				every_close_relative = {
+					limit = {
+					culture = {
+						has_culture_group = culture_group:russian_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
+					}
+					is_ruler = no
 				}
-			change_character_culture = culture:russian_culture_formed
-			every_close_relative = {
-				limit = {
-				culture = {
-					has_culture_group = culture_group:russian_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
-						}
+				change_character_culture = culture:russian_culture_formed
 				}
-				is_ruler = no
-			}
-			change_character_culture = culture:russian_culture_formed
-			}
+				}
 			}
 		}
 		hidden_effect = {
@@ -302,123 +308,127 @@ icd_new_cultures.2 = { ###NETHERLANDS###
 		historical_option = yes
 		custom_tooltip = icd_new_cultures.1.a.tt
 		
-		
-		every_country = {
-			limit = {
-				any_pop = {
-					culture = { has_culture_group = culture_group:netherlandish_group }
-				}
-				NOT = { has_or_had_tag = NED }
-				NOT = { is_subject_or_below_of = c:NED }
-			}
-			every_owned_location = {
+		custom_tooltip = {
+			text = icd_create_new_culture_tt
+			every_country = {
 				limit = {
-					culture_group_percentage = {
-						culture_group =  culture_group:netherlandish_group
-						value > 0
+					any_pop = {
+						culture = { has_culture_group = culture_group:netherlandish_group }
 					}
-					NOT = {
-						dominant_culture ?= root.culture
-					}
+					NOT = { has_or_had_tag = NED }
+					NOT = { is_subject_or_below_of = c:NED }
 				}
-				add_location_modifier = {
-					modifier = dutch_culture_movement_momentum_waning_locally
-					size = 1
-					mode = add_and_extend
-					years = 10
+				every_owned_location = {
+					limit = {
+						culture_group_percentage = {
+							culture_group =  culture_group:netherlandish_group
+							value > 0
+						}
+						NOT = {
+							dominant_culture ?= root.culture
+						}
+					}
+					add_location_modifier = {
+						modifier = dutch_culture_movement_momentum_waning_locally
+						size = 1
+						mode = add_and_extend
+						years = 10
+					}
 				}
 			}
 		}
 		
-		every_pop = {
-			limit = {
-				culture = { 
-					has_culture_group = culture_group:netherlandish_group
-					is_primary_in = root
-				}
-			}
-			split_pop = {
-				culture = culture:dutch_culture_formed
-				fraction = 0.51
-			}
-		}
-		
-		capital = {			
-				spawn_movement = {
-					movement_definition = movement_definition:dutch_culture_movement
-					supporters = {
-						value = population
-						multiply = 0.1
-				}
-			}
-		}
-
-		every_subject_or_below = {
-			if = {
+		hidden_effect = {
+			every_pop = {
 				limit = {
 					culture = { 
 						has_culture_group = culture_group:netherlandish_group
-						OR = {
 						is_primary_in = root
-						is_accepted_in = root
-						}
 					}
 				}
-				change_culture = culture:dutch_culture_formed
+				split_pop = {
+					culture = culture:dutch_culture_formed
+					fraction = 0.51
+				}
 			}
-			every_character = {
+		
+			capital = {			
+					spawn_movement = {
+						movement_definition = movement_definition:dutch_culture_movement
+						supporters = {
+							value = population
+							multiply = 0.1
+					}
+				}
+			}
+
+			every_subject_or_below = {
+				if = {
 					limit = {
-						culture = {
+						culture = { 
 							has_culture_group = culture_group:netherlandish_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							}
 						}
+					}
+					change_culture = culture:dutch_culture_formed
+				}
+				every_character = {
+						limit = {
+							culture = {
+								has_culture_group = culture_group:netherlandish_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							}
+						}
+					}
+					change_character_culture = culture:dutch_culture_formed
+					}
+			}
+			
+			every_character = {
+				limit = {
+					culture = {
+						has_culture_group = culture_group:netherlandish_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							}
 					}
 				}
 				change_character_culture = culture:dutch_culture_formed
-				}
-		}
-		
-		every_character = {
-			limit = {
-				culture = {
-					has_culture_group = culture_group:netherlandish_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						}
-				}
 			}
-			change_character_culture = culture:dutch_culture_formed
-		}
-		
-		ruler = {
-			if = {
-			limit = {
-				culture = {
-					has_culture_group = culture_group:netherlandish_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						}
-				}
-			}
-			change_character_culture = culture:dutch_culture_formed
-			every_close_relative = {
+			
+			ruler = {
+				if = {
 				limit = {
-				culture = {
-					has_culture_group = culture_group:netherlandish_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						}
+					culture = {
+						has_culture_group = culture_group:netherlandish_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							}
+					}
 				}
-				is_ruler = no
+				change_character_culture = culture:dutch_culture_formed
+				every_close_relative = {
+					limit = {
+					culture = {
+						has_culture_group = culture_group:netherlandish_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							}
+					}
+					is_ruler = no
+				}
+				change_character_culture = culture:dutch_culture_formed
+				}
 			}
-			change_character_culture = culture:dutch_culture_formed
 			}
-		}
 		}
 		
 		hidden_effect = {
@@ -525,31 +535,33 @@ icd_new_cultures.3 = { ### northumbria ###
 				}
 			}
 		}
-		every_pop = {
-			limit = {
-				culture = culture:northumbrian
-				location = {
-					OR = {
-						any_neighbor_location = {
-							area = area:midlands_area
+		hidden_effect = {
+			every_pop = {
+				limit = {
+					culture = culture:northumbrian
+					location = {
+						OR = {
+							any_neighbor_location = {
+								area = area:midlands_area
+							}
+							province_definition = province_definition:lancashire_province
+							province_definition = province_definition:west_riding_province
 						}
-						province_definition = province_definition:lancashire_province
-						province_definition = province_definition:west_riding_province
 					}
 				}
+				split_pop = {
+					culture = culture:english
+					fraction = { 0.12 0.38 }
+				}
 			}
-			split_pop = {
-				culture = culture:english
-				fraction = { 0.12 0.38 }
-			}
-		}
-		area:scottish_lowlands_area = {
-			every_location_in_area = {
-				every_pop = {
-					limit = {
-						culture = culture:english
+			area:scottish_lowlands_area = {
+				every_location_in_area = {
+					every_pop = {
+						limit = {
+							culture = culture:english
+						}
+					change_pop_culture = culture:northumbrian
 					}
-				change_pop_culture = culture:northumbrian
 				}
 			}
 		}
@@ -637,67 +649,70 @@ icd_new_cultures.5 = { ####LITHUANIAN EVENT###
 		historical_option = yes
 		custom_tooltip = icd_new_cultures.1.a.tt
 		
-		every_pop = {
-			limit = {
-				culture = { 
-					has_culture_group = culture_group:lithuanian_group
-					is_primary_in = root
+		custom_tooltip = {
+			text = icd_create_new_culture_tt
+			every_pop = {
+				limit = {
+					culture = { 
+						has_culture_group = culture_group:lithuanian_group
+						is_primary_in = root
+					}
 				}
-			}
-			split_pop = {
-				culture = culture:lithuanian_culture_formed
-				fraction = 0.55
-			}
-		}
-		
-		capital = {			
-				spawn_movement = {
-					movement_definition = movement_definition:lithuanian_culture_movement
-					supporters = {
-						value = population
-						multiply = 0.1
+				split_pop = {
+					culture = culture:lithuanian_culture_formed
+					fraction = 0.55
 				}
 			}
 		}
+		hidden_effect = {
+			capital = {			
+					spawn_movement = {
+						movement_definition = movement_definition:lithuanian_culture_movement
+						supporters = {
+							value = population
+							multiply = 0.1
+					}
+				}
+			}
+				
+			every_subject_or_below = {
+				every_character = {
+						limit = {
+							culture = {
+								has_culture_group = culture_group:lithuanian_group
+							}
+						}
+					change_character_culture = culture:lithuanian_culture_formed
+					}
+			}
 			
-		every_subject_or_below = {
 			every_character = {
-					limit = {
-						culture = {
-							has_culture_group = culture_group:lithuanian_group
+				limit = {
+					culture = {
+						has_culture_group = culture_group:lithuanian_group
 						}
 					}
 				change_character_culture = culture:lithuanian_culture_formed
-				}
-		}
-		
-		every_character = {
-			limit = {
-				culture = {
-					has_culture_group = culture_group:lithuanian_group
+			}
+			ruler = {
+				if = {
+				limit = {
+					culture = {
+						has_culture_group = culture_group:lithuanian_group
 					}
 				}
-			change_character_culture = culture:lithuanian_culture_formed
-		}
-		
-		ruler = {
-			if = {
-			limit = {
-				culture = {
-					has_culture_group = culture_group:lithuanian_group
+				change_character_culture = culture:lithuanian_culture_formed
+				every_close_relative = {
+					limit = {
+					culture = {
+						has_culture_group = culture_group:lithuanian_group
+					}
+					is_ruler = no
+				}
+				change_character_culture = culture:lithuanian_culture_formed
 				}
 			}
-			change_character_culture = culture:lithuanian_culture_formed
-			every_close_relative = {
-				limit = {
-				culture = {
-					has_culture_group = culture_group:lithuanian_group
-				}
-				is_ruler = no
 			}
-			change_character_culture = culture:lithuanian_culture_formed
-			}
-		}
 		}
 		
 		hidden_effect = {
@@ -784,127 +799,129 @@ icd_new_cultures.6 = { ####RUTHENIA###
 		historical_option = yes
 		custom_tooltip = icd_new_cultures.1.a.tt
 		
-		every_country = {
-			limit = {
-				any_pop = {
-					culture = { has_culture_group = culture_group:russian_group }
-				}
-				NOT = { has_or_had_tag = UKR }
-				NOT = { is_subject_or_below_of = c:UKR }
-			}
-			every_owned_location = {
+		custom_tooltip = {
+			text = icd_create_new_culture_tt
+			every_country = {
 				limit = {
-					culture_group_percentage = {
-						culture_group =  culture_group:russian_group
-						value > 0
+					any_pop = {
+						culture = { has_culture_group = culture_group:russian_group }
 					}
-					NOT = {
-						dominant_culture ?= root.culture
+					NOT = { has_or_had_tag = UKR }
+					NOT = { is_subject_or_below_of = c:UKR }
+				}
+				every_owned_location = {
+					limit = {
+						culture_group_percentage = {
+							culture_group =  culture_group:russian_group
+							value > 0
+						}
+						NOT = {
+							dominant_culture ?= root.culture
+						}
+					}
+					add_location_modifier = {
+						modifier = ruthenian_culture_movement_momentum_waning_locally
+						size = 1
+						mode = add_and_extend
+						years = 15
 					}
 				}
-				add_location_modifier = {
-					modifier = ruthenian_culture_movement_momentum_waning_locally
-					size = 1
-					mode = add_and_extend
-					years = 15
-				}
 			}
-		}
-		
-		every_pop = {
-			limit = {
-				culture = { 
-					has_culture_group = culture_group:russian_group
-					is_primary_in = root
-				}
-			}
-			split_pop = {
-				culture = culture:ruthenian_culture_formed
-				fraction = 0.51
-			}
-		}
-		
-		capital = {			
-				spawn_movement = {
-					movement_definition = movement_definition:ruthenian_culture_movement
-					supporters = {
-						value = population
-						multiply = 0.1
-				}
-			}
-		}
-		
-		every_subject_or_below = {
-			if = {
+			
+			every_pop = {
 				limit = {
 					culture = { 
 						has_culture_group = culture_group:russian_group
-						OR = {
 						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
-						}
 					}
 				}
-				change_culture = culture:ruthenian_culture_formed
+				split_pop = {
+					culture = culture:ruthenian_culture_formed
+					fraction = 0.51
+				}
 			}
-			every_character = {
+			
+			capital = {			
+					spawn_movement = {
+						movement_definition = movement_definition:ruthenian_culture_movement
+						supporters = {
+							value = population
+							multiply = 0.1
+					}
+				}
+			}
+			
+			every_subject_or_below = {
+				if = {
 					limit = {
-						culture = {
+						culture = { 
 							has_culture_group = culture_group:russian_group
 							OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
 						}
+					}
+					change_culture = culture:ruthenian_culture_formed
+				}
+				every_character = {
+						limit = {
+							culture = {
+								has_culture_group = culture_group:russian_group
+								OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
+						}
+					}
+					change_character_culture = culture:ruthenian_culture_formed
+					}
+			}
+			every_character = {
+				limit = {
+					culture = {
+						has_culture_group = culture_group:russian_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
 					}
 				}
 				change_character_culture = culture:ruthenian_culture_formed
-				}
-		}
-		
-		every_character = {
-			limit = {
-				culture = {
-					has_culture_group = culture_group:russian_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
-						}
-				}
 			}
-			change_character_culture = culture:ruthenian_culture_formed
-		}
 		
-		ruler = {
-			if = {
-			limit = {
-				culture = {
-					has_culture_group = culture_group:russian_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
-						}
-				}
-			}
-			change_character_culture = culture:ruthenian_culture_formed
-			every_close_relative = {
+			ruler = {
+				if = {
 				limit = {
-				culture = {
-					has_culture_group = culture_group:russian_group
-						OR = {
-						is_primary_in = root
-						is_accepted_in = root
-						is_tolerated_in = root
-						}
+					culture = {
+						has_culture_group = culture_group:russian_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
+					}
 				}
-				is_ruler = no
+				change_character_culture = culture:ruthenian_culture_formed
+				every_close_relative = {
+					limit = {
+					culture = {
+						has_culture_group = culture_group:russian_group
+							OR = {
+							is_primary_in = root
+							is_accepted_in = root
+							is_tolerated_in = root
+							}
+					}
+					is_ruler = no
+				}
+				change_character_culture = culture:ruthenian_culture_formed
+				}
 			}
-			change_character_culture = culture:ruthenian_culture_formed
 			}
-		}
 		}
 		
 		hidden_effect = {

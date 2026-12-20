@@ -1288,6 +1288,7 @@ icd_region_culture_law_italian = {
 							value > 0.1
 						}
 					}
+					NOT = { has_variable = promoting_culture }
 				}
 				set_variable = {
 					name = promoting_culture
@@ -1300,6 +1301,7 @@ icd_region_culture_law_italian = {
 						culture = culture:corsican
 						value > 0.1
 					}
+					NOT = { has_variable = promoting_culture }
 				}
 				set_variable = {
 					name = promoting_culture
