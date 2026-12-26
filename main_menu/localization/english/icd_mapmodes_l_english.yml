@@ -13,6 +13,9 @@
  icd_culture_assimilation_mode_black: "Uncolonized"
  
  
+ mapmode_icd_tribesmen_percentage: "Tribesmen Percentage (ICD)"
+ MAPMODE_ICD_TRIBESMEN_PERCENTAGE_MODE: "#T $mapmode_icd_tribesmen_percentage$#!\nThis shows the percentage of tribesmen in a country or location."
+ 
  ICD_CULTURE_ASSIMILATION_MODE_TOOLTIP_NONE: "Uncolonized locations do not assimilate"
  ICD_CULTURE_ASSIMILATION_MODE_TOOLTIP: "[ROOT.GetLocation.GetName]'s Dominant [culture|e] is [ROOT.GetLocation.GetDominantCulture.GetName]. The location is currently assimilating to [ROOT.GetLocation.GetProvince.MakeScope.GetVariable('promoting_culture').GetCulture.GetName]"
  ICD_CULTURE_ASSIMILATION_MODE_TOOLTIP_NO_PROMOTING: "[ROOT.GetLocation.GetName]'s Dominant [culture|e] is [ROOT.GetLocation.GetDominantCulture.GetName]. The location is currently assimilating to [ROOT.GetLocation.GetOwner.GetCulture.GetName]"

@@ -2,5 +2,9 @@
 	age = age_2_renaissance
 	unlock_levy = levy_tribal_cavalry_renaissance
 	
+	potential = {
+		always = no
+	}
+	
 	requires = unlock_cavalry_advance
 }

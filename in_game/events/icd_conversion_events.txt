@@ -124,7 +124,6 @@ icd_conversion_events.999 = { # Coercive Conversions##
 					}
 					days = 1
 				}
-				
 				every_pop = {
 					limit = {
 						religion != root.religion
@@ -151,9 +150,11 @@ icd_conversion_events.999 = { # Coercive Conversions##
 						religion.group != religion_group:christian
 						NOT = { owner ?= { can_see_situation = situation:reformation } }
 					}
+					pop_satisfaction > 0.2
 				}
 				add_pop_satisfaction = {
 					value = pop_satisfaction
+					subtract = 0.2
 					multiply = -1
 				}
 			}

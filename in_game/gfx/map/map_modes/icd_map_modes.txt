@@ -1210,3 +1210,75 @@ icd_voluntary_conversion_map = {
 	color_and_names_refresh_counters = { Month }
 	
 }
+
+icd_tribesmen_percentage = {
+	map_color = {
+		if = {
+			limit = {
+				is_ownable = yes
+				population > 0.002
+			}
+			lerp = {
+				min_color = define:NMapColors|MAP_COLOR_LOW
+				max_color = define:NMapColors|MAP_COLOR_HIGH
+
+				factor = {
+					value = num_pop_type:tribesmen
+					divide = population
+				}
+			}
+		}
+	}
+	tooltip_key = {
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_POPULATION_SHARE_ABOVE_2PERC"
+		color = define:NMapColors|MAP_COLOR_HIGH
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_POPULATION_SHARE_AT_0PERC"
+		color = define:NMapColors|MAP_COLOR_LOW
+	}
+
+	pop_type = tribesmen
+	small_map_names = location_pop_type_percentage
+	medium_map_names = province_pop_type_percentage
+	large_map_names = country_pop_type_percentage
+
+	small_tooltip_context = location
+	medium_tooltip_context = location
+	large_tooltip_context = location
+
+	flatmap_behaviour = Always
+	force_brown_in_flatmap = only_in_rg_colorblind_mode
+	use_fow = no
+
+	category = population
+	index = 1
+
+	map_markers = {
+		market_marker = no
+		fort_marker = no
+		toll_marker = no
+		unit_marker = no
+	}
+	
+	gradient_parameters = {
+		zoom_step = @zoom_step_near
+
+		gradient_alpha_inside = 	@data_gradient_alpha_inside
+		gradient_alpha_outside = 	@data_gradient_alpha_outside
+		gradient_width = 			@data_gradient_width
+		gradient_color_mult =		@data_gradient_color_mult
+		edge_width = 				@data_edge_width
+		edge_sharpness = 			@data_edge_sharpness
+		edge_alpha = 				@data_edge_alpha
+		edge_color_mult = 			@data_edge_color_mult
+		before_lighting_blend =		@data_before_lighting_blend
+		after_lighting_blend =		@data_after_lighting_blend
+	}
+	
+	refresh_colors_on_selection_change = yes
+	color_refresh_counters = { Month }
+	color_and_names_refresh_counters = { LocationPopulationChanged }
+}

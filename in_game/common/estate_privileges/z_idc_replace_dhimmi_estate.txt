@@ -1,5 +1,5 @@
 ﻿#generic privileges
-TRY_REPLACE:dhimmi_pact_of_umar= {
+REPLACE:dhimmi_pact_of_umar= {
 	estate = dhimmi_estate
 	potential = {
 		always = no
@@ -16,7 +16,7 @@ TRY_REPLACE:dhimmi_pact_of_umar= {
 	}
 }
 
-TRY_REPLACE:dhimmi_abrahamic_communities = {
+REPLACE:dhimmi_abrahamic_communities = {
 	estate = dhimmi_estate
 	potential = {
 		always = no
@@ -33,7 +33,7 @@ TRY_REPLACE:dhimmi_abrahamic_communities = {
 	}
 }
 
-TRY_REPLACE:dharmic_dhimmi_communities = {
+REPLACE:dharmic_dhimmi_communities = {
 	estate = clergy_estate
 	potential = {
 		always = no
