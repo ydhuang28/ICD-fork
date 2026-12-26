@@ -1,6 +1,5 @@
 ﻿unlock_tribal_cavalry_renaissance_advance = {
 	age = age_2_renaissance
-	unlock_levy = levy_tribal_cavalry_renaissance
 	
 	potential = {
 		always = no
